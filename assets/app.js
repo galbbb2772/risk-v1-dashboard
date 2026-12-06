@@ -492,6 +492,15 @@ function renderForward(){
   $("#slotTable").innerHTML=table(ACCOUNT.slots,[["Slot",r=>r.slot],["状态",r=>esc(r.status)],["Symbol",r=>esc(r.symbol||"—")],["Cash",r=>pct(num(r.cash)*100)],["Entry date",r=>esc(r.entry_date||"—")],["Entry price",r=>fmt(r.entry_price,2)]]);
   $("#forwardTradeTable").innerHTML=FTR.length?table(FTR,[["Symbol",r=>esc(r.symbol)],["Slot",r=>r.slot],["Signal",r=>r.signal_date],["Entry",r=>r.entry_date],["Exit",r=>r.exit_date],["Net Return",r=>pct(num(r.net_return)*100)],["Status",r=>esc(r.status)]]):"<div class='empty' style='display:block'>暂无正式 Forward 交易。</div>";
   $("#forwardNote").innerHTML="<b>Forward 规则：</b> "+esc(FSTAT.first_official_forward_rule)+"<br><br><b>当前阻塞：</b> "+(FSTAT.remaining_blockers||[]).map(esc).join(" · ");
+  const blocked=(FSTAT.remaining_blockers||[]).includes("MARKET_DATA_CREDENTIALS_NOT_CONFIRMED_IN_RISK_V1_LAB");
+  const receipt=FSTAT.credential_check_receipt;
+  if(blocked){
+    $("#forwardNote").insertAdjacentHTML("beforeend","<br><br><b>运行诊断：</b> 行情凭证尚未确认，正式扫描被安全阻断。Actions 显示 success 不等于策略已运行；0 条 NAV 不等于当日无交易。");
+    if(receipt){
+      $("#forwardNote").insertAdjacentHTML("beforeend","<br><b>最近已核实的检查：</b> "+esc(receipt.checked_at_utc)+" UTC · "+esc(receipt.engine_execution)+" · Longbridge "+(receipt.longbridge_ready?"READY":"NOT READY")+" · Massive "+(receipt.massive_ready?"READY":"NOT READY")+" · MarketParquet "+(receipt.marketparquet_ready?"READY":"NOT READY"));
+    }
+    $("#forwardNote").insertAdjacentHTML("beforeend","<br><b>恢复顺序：</b> 配置私有研究库行情凭证 → 首次真实盘后扫描 → 核验 RUNS / NAV / TRADES → 同步 Dashboard。不得用历史数据冒充正式 Forward。");
+  }
   renderRecoveredCoreForward();
 }
 
