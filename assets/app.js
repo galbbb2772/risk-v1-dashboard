@@ -502,6 +502,25 @@ function renderForward(){
     $("#forwardNote").insertAdjacentHTML("beforeend","<br><b>恢复顺序：</b> 配置私有研究库行情凭证 → 首次真实盘后扫描 → 核验 RUNS / NAV / TRADES → 同步 Dashboard。不得用历史数据冒充正式 Forward。");
   }
   renderRecoveredCoreForward();
+  renderBoxV5Archive();
+}
+
+async function renderBoxV5Archive(){
+  if($("#boxV5Archive"))return;
+  $("#forwardNote").insertAdjacentHTML("afterend",'<div class="card section" id="boxV5Archive"><h2>Risk V5 · BOX 历史执行研究</h2><div class="tiny">独立研究证据，不计入 Risk Lab 正式 Forward；不是实时交易信号。</div><div id="boxV5ArchiveStatus" class="note">读取中…</div><div id="boxV5ArchiveChart" class="chart"></div><div id="boxV5ArchiveMetrics" class="tablewrap"></div></div>');
+  try {
+    const d=await json("data/box_v5_archived_research.json");
+    if(d.classification!=="BOX_ARCHIVED_EXECUTION_RESEARCH_NOT_STANDALONE_OFFICIAL_FORWARD"||!d.gate.overall)throw Error("研究证据分类或门槛不符");
+    $("#boxV5ArchiveStatus").textContent=d.first_date+" → "+d.market_last+"；边界及 RV20 门槛通过，完整历史重合诊断未通过。仅为 BOX 存档研究；不可并入正式 Forward。";
+    const variants=["RISK-NEXT-OPEN","RISK-T6"];
+    Plotly.react("boxV5ArchiveChart",variants.map((v,i)=>{
+      const rows=d.daily.filter(r=>r.variant===v);
+      return {x:rows.map(r=>r.date),y:rows.map(r=>r.nav),name:i?"T+6":"Strict T+5",type:"scatter",mode:"lines+markers",line:{width:2,color:i?"#a78bfa":COLORS.strict}};
+    }),{...baseLayout,xaxis:boundedX(d.daily.map(r=>r.date).filter((v,i,a)=>a.indexOf(v)===i),null,true),yaxis:{...baseLayout.yaxis,title:"研究 NAV",fixedrange:true}},plotCfg);
+    $("#boxV5ArchiveMetrics").innerHTML=table(d.cost,[["版本",r=>esc(r.variant)],["成本 bps",r=>r.cost_bps],["NAV",r=>fmt(r.nav,4)],["收益",r=>pct(r.return_pct)],["MaxDD",r=>pct(r.maxdd_pct)],["平均暴露",r=>pct(r.avg_exposure_pct)],["平仓",r=>r.closed]]);
+  } catch(e){
+    $("#boxV5ArchiveStatus").textContent="研究快照暂不可用："+String(e.message||e);
+  }
 }
 
 function renderRules(){
