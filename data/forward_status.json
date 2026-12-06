@@ -27,5 +27,15 @@
     "validated_commit": "3e2274435c21b0ab8bf29bb9518dd1020f3b43d6",
     "validated_on": "2026-10-29",
     "note": "Historical contract tests passed after repairing the migrated daily MTM row boundary."
+  },
+  "credential_check_receipt": {
+    "checked_at_utc": "2026-12-05 03:46",
+    "workflow_run_id": "47475074668",
+    "longbridge_ready": false,
+    "massive_ready": false,
+    "marketparquet_ready": false,
+    "workflow_conclusion": "SUCCESS",
+    "engine_execution": "SKIPPED — NO MARKET DATA CREDENTIALS",
+    "scope": "Point-in-time diagnostic only; not an official Forward run."
   }
 }
