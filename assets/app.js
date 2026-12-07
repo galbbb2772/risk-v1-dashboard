@@ -476,6 +476,23 @@ function renderRecoveredCoreForward(){
     "<br><b>同步：</b> "+esc(RCSTAT.risk_core_sync_pass===true?"Core/Risk 同日 PASS":(RCSTAT.market_last?"等待同日门槛":"等待首个 eligible session"));
 }
 
+
+async function renderRecoveredCoreRetrospective(){
+  if($("#recoveredCoreRetrospective"))return;
+  $("#recoveredCoreNote").insertAdjacentHTML("afterend",'<div class="card section" id="recoveredCoreRetrospective"><h2>Recovered Core V1 · 历史补跑（三账户）</h2><div id="coreReplayNote" class="note">读取中…</div><div id="coreReplayChart" class="chart"></div><div id="coreReplayTable" class="tablewrap"></div><div id="coreReplayGate" class="tablewrap"></div></div>');
+  try{
+    const d=await json("data/recovered_core_retrospective_20261204.json");
+    if(d.classification!=="NOT_OFFICIAL_FORWARD_NOT_LEGACY_CAPITAL_LAYER")throw Error("研究分类不符");
+    const labels={CORE_ONLY:"Core Only",CORE_PLUS_RISK_T5:"Core + Risk T5",CORE_PLUS_RISK_T6:"Core + Risk T6"};
+    const colors={CORE_ONLY:COLORS.gold,CORE_PLUS_RISK_T5:COLORS.tbill,CORE_PLUS_RISK_T6:COLORS.t6};
+    $("#coreReplayNote").textContent=d.boundary+" 冻结后 → "+d.market_last+"；仅独立历史补跑；不是正式 Forward，也不继承旧 Capital Layer 净值。Core Occupancy 为恢复代理定义。";
+    const dates=[...new Set(d.daily.map(r=>r.date))].sort();
+    Plotly.react("coreReplayChart",Object.keys(labels).map(k=>{const rows=d.daily.filter(r=>r.account===k);return{x:rows.map(r=>r.date),y:rows.map(r=>r.nav),name:labels[k],type:"scatter",mode:"lines+markers",line:{width:2,color:colors[k]}}}),{...baseLayout,xaxis:boundedX(dates,null,true),yaxis:{...baseLayout.yaxis,title:"Research NAV",fixedrange:true}},plotCfg);
+    $("#coreReplayTable").innerHTML=table(d.summary,[["账户",r=>esc(labels[r.account])],["NAV",r=>fmt(r.ending_nav,4)],["收益",r=>pct(r.return_pct)],["MaxDD",r=>pct(r.maxdd_pct)],["平均暴露",r=>pct(r.avg_total_exposure_pct)],["Core 平仓",r=>r.core_closed],["Risk 平仓",r=>r.risk_closed],["持仓",r=>r.open_positions]]);
+    $("#coreReplayGate").innerHTML='<h3>Wall A 入场漏斗</h3><p>已接受信号 '+d.signals+'；次日开盘拒绝 '+d.rejected_a.length+'；等待开盘 '+d.pending_a.length+'。</p>'+table(d.rejected_a,[["股票",r=>esc(r.symbol)],["信号日期",r=>esc(r.signal_date)],["宽度/入场价",r=>pct(num(r.width_entry)*100)],["StopATR",r=>fmt(r.stopatr,3)],["拒绝条件",r=>esc(r.reasons.join(" / "))]])+'<p>待开盘确认（截至数据日）：'+esc(d.pending_a.map(r=>r.symbol+" "+r.signal_date).join("，"))+'</p>';
+  }catch(e){$("#coreReplayNote").textContent="研究数据读取失败："+String(e.message||e);}
+}
+
 function renderForward(){
   $("#forwardCards").innerHTML=[
     metric("状态",FSTAT.state),metric("验证",FSTAT.validation?.status||"—",FSTAT.validation?.status==="PASS"?"good":"warn"),
@@ -502,6 +519,7 @@ function renderForward(){
     $("#forwardNote").insertAdjacentHTML("beforeend","<br><b>恢复顺序：</b> 配置私有研究库行情凭证 → 首次真实盘后扫描 → 核验 RUNS / NAV / TRADES → 同步 Dashboard。不得用历史数据冒充正式 Forward。");
   }
   renderRecoveredCoreForward();
+  renderRecoveredCoreRetrospective();
   renderBoxV5Archive();
 }
 
