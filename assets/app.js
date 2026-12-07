@@ -513,11 +513,16 @@ async function renderBoxV5Archive(){
     if(d.classification!=="BOX_ARCHIVED_EXECUTION_RESEARCH_NOT_STANDALONE_OFFICIAL_FORWARD"||!d.gate.overall)throw Error("研究证据分类或门槛不符");
     $("#boxV5ArchiveStatus").textContent=d.first_date+" → "+d.market_last+"；边界及 RV20 门槛通过，完整历史重合诊断未通过。仅为 BOX 存档研究；不可并入正式 Forward。";
     const variants=["RISK-NEXT-OPEN","RISK-T6"];
-    Plotly.react("boxV5ArchiveChart",variants.map((v,i)=>{
+    const cash=d.cash_overlay;
+    const cashValid=cash?.classification==="RETROSPECTIVE_RESEARCH_NOT_OFFICIAL_FORWARD"&&cash.daily.length===d.daily.length;
+    const traces=variants.map((v,i)=>{
       const rows=d.daily.filter(r=>r.variant===v);
       return {x:rows.map(r=>r.date),y:rows.map(r=>r.nav),name:i?"T+6":"Strict T+5",type:"scatter",mode:"lines+markers",line:{width:2,color:i?"#a78bfa":COLORS.strict}};
-    }),{...baseLayout,xaxis:boundedX(d.daily.map(r=>r.date).filter((v,i,a)=>a.indexOf(v)===i),null,true),yaxis:{...baseLayout.yaxis,title:"研究 NAV",fixedrange:true}},plotCfg);
+    });
+    if(cashValid) variants.forEach((v,i)=>{const rows=cash.daily.filter(r=>r.variant===v);traces.push({x:rows.map(r=>r.date),y:rows.map(r=>r.nav),name:(i?"T+6":"Strict T+5")+" + 3M",type:"scatter",mode:"lines",line:{width:2,dash:"dot",color:i?"#a78bfa":COLORS.strict}});});
+    Plotly.react("boxV5ArchiveChart",traces,{...baseLayout,xaxis:boundedX(d.daily.map(r=>r.date).filter((v,i,a)=>a.indexOf(v)===i),null,true),yaxis:{...baseLayout.yaxis,title:"研究 NAV",fixedrange:true}},plotCfg);
     $("#boxV5ArchiveMetrics").innerHTML=table(d.cost,[["版本",r=>esc(r.variant)],["成本 bps",r=>r.cost_bps],["NAV",r=>fmt(r.nav,4)],["收益",r=>pct(r.return_pct)],["MaxDD",r=>pct(r.maxdd_pct)],["平均暴露",r=>pct(r.avg_exposure_pct)],["平仓",r=>r.closed]]);
+    if(cashValid) {$("#boxV5ArchiveMetrics").insertAdjacentHTML("beforeend", '<h3>3M 闲置资金研究层</h3><div class="tiny">年度固定模拟计息率 '+fmt(cash.annual_rate*100,5)+'%；不是实际美债投资收益，不计入正式 Forward。</div>'+table(cash.summary,[["版本",r=>esc(r.variant)+" + 3M"],["NAV",r=>fmt(r.nav,4)],["收益",r=>pct(r.return_pct)],["MaxDD",r=>pct(r.maxdd_pct)],["收益增量(pp)",r=>fmt(r.increment_pct,3)]]));}
   } catch(e){
     $("#boxV5ArchiveStatus").textContent="研究快照暂不可用："+String(e.message||e);
   }
