@@ -62,9 +62,19 @@ jobs:
       - uses: actions/configure-pages@v5
         with:
           enablement: true
+      - name: Stage only dashboard public files
+        run: |
+          mkdir -p "$RUNNER_TEMP/risk-pages"
+          cp -a index.html assets data "$RUNNER_TEMP/risk-pages/"
+          for f in .nojekyll CNAME favicon.ico; do
+            if [ -f "$f" ]; then cp -a "$f" "$RUNNER_TEMP/risk-pages/"; fi
+          done
       - uses: actions/upload-pages-artifact@v3
         with:
-          path: .
+          name: github-pages-${{ github.run_id }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/risk-pages
       - name: Deploy to GitHub Pages
         id: deployment
         uses: actions/deploy-pages@v4
+        with:
+          artifact_name: github-pages-${{ github.run_id }}-${{ github.run_attempt }}
