@@ -2,13 +2,15 @@
   "schema": "RISK_V5_BOX_ARCHIVED_RESEARCH_SNAPSHOT_V1",
   "classification": "BOX_ARCHIVED_EXECUTION_RESEARCH_NOT_STANDALONE_OFFICIAL_FORWARD",
   "source_repo": "galbbb2772/box-strategy-lab",
+  "source_run": 47802750619,
   "source_blobs": {
-    "daily": "387ec31b2a77b40294ef3adb6298cecd5c84430e",
-    "cost": "eb700d65b3f70767b719d15ed29bea3fff23468c",
-    "status": "ccb31ebf0c4f80ca11e08ae72325277e6ec033c0",
-    "identity_gate": "610fc49d8b9ab23dfb3131f4428ab928217b5720"
+    "STATUS.json": "1dcab63fbb02485ad38b1d639e3aa9fbe1a68b7a",
+    "DAILY_PERFORMANCE.csv": "529f632a59dfb578a6cc4c8887ee51c397768b07",
+    "COST_SENSITIVITY.csv": "5593ca8f72743eb6634c402a57a2cd6daf778600",
+    "IDENTITY_GATE.json": "be4eb4f7ada49b55894c77454a015b09430278ed",
+    "REPLAY_CLASSIFICATION.txt": "1fa21fc162fe9701829eaad314f217a1831e7389"
   },
-  "market_last": "2026-10-30",
+  "market_last": "2026-12-04",
   "first_date": "2026-10-12",
   "boundary": "2026-10-09",
   "gate": {
@@ -20,7 +22,10 @@
       "RISK-STRICT-NEXT-OPEN",
       "RISK-T6"
     ],
-    "rv20_anchor_pass": true
+    "rv20_anchor_pass": true,
+    "rv20_max_abs_diff": 0.0010738788115432635,
+    "rv20_tolerance": 0.0015,
+    "fixed3_boundary_pass": false
   },
   "daily": [
     {
@@ -129,6 +134,174 @@
       "exposure": 0
     },
     {
+      "date": "2026-11-02",
+      "variant": "RISK-NEXT-OPEN",
+      "nav": 1.0447213224515064,
+      "drawdown": -0.00008119176443299736,
+      "exposure": 0.36015531278793367
+    },
+    {
+      "date": "2026-11-03",
+      "variant": "RISK-NEXT-OPEN",
+      "nav": 1.0426667313245854,
+      "drawdown": -0.002047672458271421,
+      "exposure": 0.6803069251956735
+    },
+    {
+      "date": "2026-11-04",
+      "variant": "RISK-NEXT-OPEN",
+      "nav": 1.0733986971401699,
+      "drawdown": 0,
+      "exposure": 0.6894599050460699
+    },
+    {
+      "date": "2026-11-05",
+      "variant": "RISK-NEXT-OPEN",
+      "nav": 1.0646682792120892,
+      "drawdown": -0.008133434437121001,
+      "exposure": 0.6869134360046703
+    },
+    {
+      "date": "2026-11-06",
+      "variant": "RISK-NEXT-OPEN",
+      "nav": 1.051502023888677,
+      "drawdown": -0.02039938497208138,
+      "exposure": 0.31430446457104205
+    },
+    {
+      "date": "2026-11-09",
+      "variant": "RISK-NEXT-OPEN",
+      "nav": 1.0633197138501214,
+      "drawdown": -0.009389785283792196,
+      "exposure": 0
+    },
+    {
+      "date": "2026-11-10",
+      "variant": "RISK-NEXT-OPEN",
+      "nav": 1.0633197138501214,
+      "drawdown": -0.009389785283792196,
+      "exposure": 0
+    },
+    {
+      "date": "2026-11-11",
+      "variant": "RISK-NEXT-OPEN",
+      "nav": 1.0675282281844072,
+      "drawdown": -0.005469047960839912,
+      "exposure": 0.3670960766465433
+    },
+    {
+      "date": "2026-11-12",
+      "variant": "RISK-NEXT-OPEN",
+      "nav": 1.0699702056376348,
+      "drawdown": -0.0031940522302379426,
+      "exposure": 0.3685405440744633
+    },
+    {
+      "date": "2026-11-13",
+      "variant": "RISK-NEXT-OPEN",
+      "nav": 1.065631798885624,
+      "drawdown": -0.0072357999643924975,
+      "exposure": 0.36596974244291186
+    },
+    {
+      "date": "2026-11-16",
+      "variant": "RISK-NEXT-OPEN",
+      "nav": 1.0591891349664704,
+      "drawdown": -0.01323791636002325,
+      "exposure": 0.3621131660023463
+    },
+    {
+      "date": "2026-11-17",
+      "variant": "RISK-NEXT-OPEN",
+      "nav": 1.0566192654387512,
+      "drawdown": -0.015632058941494664,
+      "exposure": 0
+    },
+    {
+      "date": "2026-11-18",
+      "variant": "RISK-NEXT-OPEN",
+      "nav": 1.0566192654387512,
+      "drawdown": -0.015632058941494664,
+      "exposure": 0
+    },
+    {
+      "date": "2026-11-19",
+      "variant": "RISK-NEXT-OPEN",
+      "nav": 1.0566192654387512,
+      "drawdown": -0.015632058941494664,
+      "exposure": 0
+    },
+    {
+      "date": "2026-11-20",
+      "variant": "RISK-NEXT-OPEN",
+      "nav": 1.0566192654387512,
+      "drawdown": -0.015632058941494664,
+      "exposure": 0
+    },
+    {
+      "date": "2026-11-23",
+      "variant": "RISK-NEXT-OPEN",
+      "nav": 1.0566192654387512,
+      "drawdown": -0.015632058941494664,
+      "exposure": 0
+    },
+    {
+      "date": "2026-11-24",
+      "variant": "RISK-NEXT-OPEN",
+      "nav": 1.0566192654387512,
+      "drawdown": -0.015632058941494664,
+      "exposure": 0
+    },
+    {
+      "date": "2026-11-25",
+      "variant": "RISK-NEXT-OPEN",
+      "nav": 1.0566192654387512,
+      "drawdown": -0.015632058941494664,
+      "exposure": 0
+    },
+    {
+      "date": "2026-11-27",
+      "variant": "RISK-NEXT-OPEN",
+      "nav": 1.0566192654387512,
+      "drawdown": -0.015632058941494664,
+      "exposure": 0
+    },
+    {
+      "date": "2026-11-30",
+      "variant": "RISK-NEXT-OPEN",
+      "nav": 1.0566192654387512,
+      "drawdown": -0.015632058941494664,
+      "exposure": 0
+    },
+    {
+      "date": "2026-12-01",
+      "variant": "RISK-NEXT-OPEN",
+      "nav": 1.0523651858435,
+      "drawdown": -0.01959524578584737,
+      "exposure": 0.35797685727609
+    },
+    {
+      "date": "2026-12-02",
+      "variant": "RISK-NEXT-OPEN",
+      "nav": 1.0488988987658878,
+      "drawdown": -0.022824509140505045,
+      "exposure": 0.3558551689744146
+    },
+    {
+      "date": "2026-12-03",
+      "variant": "RISK-NEXT-OPEN",
+      "nav": 1.039760505561274,
+      "drawdown": -0.03133802162096655,
+      "exposure": 0.3501938183892107
+    },
+    {
+      "date": "2026-12-04",
+      "variant": "RISK-NEXT-OPEN",
+      "nav": 1.0400756225683296,
+      "drawdown": -0.03104445222508856,
+      "exposure": 0.3503906934766296
+    },
+    {
       "date": "2026-10-12",
       "variant": "RISK-T6",
       "nav": 1,
@@ -232,62 +405,242 @@
       "nav": 1.0314097981252912,
       "drawdown": -0.01212262386281393,
       "exposure": 0
+    },
+    {
+      "date": "2026-11-02",
+      "variant": "RISK-T6",
+      "nav": 1.0313285136423254,
+      "drawdown": -0.012200477594569104,
+      "exposure": 0.3495853352503244
+    },
+    {
+      "date": "2026-11-03",
+      "variant": "RISK-T6",
+      "nav": 1.0291417673652934,
+      "drawdown": -0.014294928489216985,
+      "exposure": 0.6761055241332784
+    },
+    {
+      "date": "2026-11-04",
+      "variant": "RISK-T6",
+      "nav": 1.0592418732561746,
+      "drawdown": 0,
+      "exposure": 0.6853095201866916
+    },
+    {
+      "date": "2026-11-05",
+      "variant": "RISK-T6",
+      "nav": 1.0506140581290353,
+      "drawdown": -0.008145273846299927,
+      "exposure": 0.6827252303029875
+    },
+    {
+      "date": "2026-11-06",
+      "variant": "RISK-T6",
+      "nav": 1.0379605377315102,
+      "drawdown": -0.02009110106197387,
+      "exposure": 0.6788574119957952
+    },
+    {
+      "date": "2026-11-09",
+      "variant": "RISK-T6",
+      "nav": 1.0548769321796416,
+      "drawdown": -0.00412081620519289,
+      "exposure": 0.32707958782553903
+    },
+    {
+      "date": "2026-11-10",
+      "variant": "RISK-T6",
+      "nav": 1.0540173463187092,
+      "drawdown": -0.004932326666245546,
+      "exposure": 0
+    },
+    {
+      "date": "2026-11-11",
+      "variant": "RISK-T6",
+      "nav": 1.0581046887859944,
+      "drawdown": -0.001073583379671783,
+      "exposure": 0.3597018642515301
+    },
+    {
+      "date": "2026-11-12",
+      "variant": "RISK-T6",
+      "nav": 1.060476356637382,
+      "drawdown": 0,
+      "exposure": 0.3611338381888589
+    },
+    {
+      "date": "2026-11-13",
+      "variant": "RISK-T6",
+      "nav": 1.0562628616248102,
+      "drawdown": -0.003973209762009433,
+      "exposure": 0.3585853632927983
+    },
+    {
+      "date": "2026-11-16",
+      "variant": "RISK-T6",
+      "nav": 1.050005695378596,
+      "drawdown": -0.00987354521696937,
+      "exposure": 0.3547630621069128
+    },
+    {
+      "date": "2026-11-17",
+      "variant": "RISK-T6",
+      "nav": 1.0478863326177814,
+      "drawdown": -0.011872045935584774,
+      "exposure": 0.3534580626088695
+    },
+    {
+      "date": "2026-11-18",
+      "variant": "RISK-T6",
+      "nav": 1.0462735227873106,
+      "drawdown": -0.013392881190775974,
+      "exposure": 0
+    },
+    {
+      "date": "2026-11-19",
+      "variant": "RISK-T6",
+      "nav": 1.0462735227873106,
+      "drawdown": -0.013392881190775974,
+      "exposure": 0
+    },
+    {
+      "date": "2026-11-20",
+      "variant": "RISK-T6",
+      "nav": 1.0462735227873106,
+      "drawdown": -0.013392881190775974,
+      "exposure": 0
+    },
+    {
+      "date": "2026-11-23",
+      "variant": "RISK-T6",
+      "nav": 1.0462735227873106,
+      "drawdown": -0.013392881190775974,
+      "exposure": 0
+    },
+    {
+      "date": "2026-11-24",
+      "variant": "RISK-T6",
+      "nav": 1.0462735227873106,
+      "drawdown": -0.013392881190775974,
+      "exposure": 0
+    },
+    {
+      "date": "2026-11-25",
+      "variant": "RISK-T6",
+      "nav": 1.0462735227873106,
+      "drawdown": -0.013392881190775974,
+      "exposure": 0
+    },
+    {
+      "date": "2026-11-27",
+      "variant": "RISK-T6",
+      "nav": 1.0462735227873106,
+      "drawdown": -0.013392881190775974,
+      "exposure": 0
+    },
+    {
+      "date": "2026-11-30",
+      "variant": "RISK-T6",
+      "nav": 1.0462735227873106,
+      "drawdown": -0.013392881190775974,
+      "exposure": 0
+    },
+    {
+      "date": "2026-12-01",
+      "variant": "RISK-T6",
+      "nav": 1.0421557317597943,
+      "drawdown": -0.017275844730456624,
+      "exposure": 0.34990286095500345
+    },
+    {
+      "date": "2026-12-02",
+      "variant": "RISK-T6",
+      "nav": 1.0388004946262621,
+      "drawdown": -0.020439740947974516,
+      "exposure": 0.34780310255807334
+    },
+    {
+      "date": "2026-12-03",
+      "variant": "RISK-T6",
+      "nav": 1.0299548694560414,
+      "drawdown": -0.028780921885066646,
+      "exposure": 0.3422017995660315
+    },
+    {
+      "date": "2026-12-04",
+      "variant": "RISK-T6",
+      "nav": 1.0302598910136354,
+      "drawdown": -0.028493294956201343,
+      "exposure": 0.342396549098095
     }
   ],
   "cost": [
     {
       "variant": "RISK-NEXT-OPEN",
       "cost_bps": 10,
-      "nav": 1.0448061521064864,
-      "return_pct": 4.480615210648642,
-      "maxdd_pct": -0.6168438788126118,
-      "avg_exposure_pct": 26.951924591140557,
-      "closed": 3
+      "nav": 1.0400756225683296,
+      "return_pct": 4.007562256832964,
+      "maxdd_pct": -3.133802162096655,
+      "avg_exposure_pct": 24.748884101433553,
+      "closed": 6,
+      "open": 1,
+      "planned": 0
     },
     {
       "variant": "RISK-T6",
       "cost_bps": 10,
-      "nav": 1.0314097981252912,
-      "return_pct": 3.140979812529121,
-      "maxdd_pct": -1.4036743401067975,
-      "avg_exposure_pct": 33.86761393870256,
-      "closed": 3
+      "nav": 1.0302598910136354,
+      "return_pct": 3.0259891013635354,
+      "maxdd_pct": -2.8780921885066646,
+      "avg_exposure_pct": 29.871156931092756,
+      "closed": 6,
+      "open": 1,
+      "planned": 0
     },
     {
       "variant": "RISK-NEXT-OPEN",
       "cost_bps": 15,
-      "nav": 1.0442852790883141,
-      "return_pct": 4.4285279088314145,
-      "maxdd_pct": -0.6168276547362406,
-      "avg_exposure_pct": 26.950813869497626,
-      "closed": 3
+      "nav": 1.0390330291739873,
+      "return_pct": 3.903302917398732,
+      "maxdd_pct": -3.181823429045605,
+      "avg_exposure_pct": 24.741406016736562,
+      "closed": 6,
+      "open": 1,
+      "planned": 0
     },
     {
       "variant": "RISK-T6",
       "cost_bps": 15,
-      "nav": 1.0308964949313093,
-      "return_pct": 3.0896494931309304,
-      "maxdd_pct": -1.4197319776272477,
-      "avg_exposure_pct": 33.86615798022453,
-      "closed": 3
+      "nav": 1.0292335910395025,
+      "return_pct": 2.9233591039502516,
+      "maxdd_pct": -2.893319040579756,
+      "avg_exposure_pct": 29.862550363842455,
+      "closed": 6,
+      "open": 1,
+      "planned": 0
     },
     {
       "variant": "RISK-NEXT-OPEN",
       "cost_bps": 25,
-      "nav": 1.04324403305197,
-      "return_pct": 4.324403305197011,
-      "maxdd_pct": -0.6167951901657753,
-      "avg_exposure_pct": 26.94859102120014,
-      "closed": 3
+      "nav": 1.0369514090715515,
+      "return_pct": 3.6951409071551478,
+      "maxdd_pct": -3.2777271067459313,
+      "avg_exposure_pct": 24.726440263475247,
+      "closed": 6,
+      "open": 1,
+      "planned": 0
     },
     {
       "variant": "RISK-T6",
       "cost_bps": 25,
-      "nav": 1.0298703885433456,
-      "return_pct": 2.987038854334556,
-      "maxdd_pct": -1.451816101161918,
-      "avg_exposure_pct": 33.863244260024025,
-      "closed": 3
+      "nav": 1.0271845070845034,
+      "return_pct": 2.7184507084503373,
+      "maxdd_pct": -2.923709088826165,
+      "avg_exposure_pct": 29.845326211979845,
+      "closed": 6,
+      "open": 1,
+      "planned": 0
     }
   ]
 }
