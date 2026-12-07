@@ -1,0 +1,904 @@
+{
+  "schema": "RECOVERED_CORE_V1_RETROSPECTIVE_DASHBOARD_V1",
+  "classification": "NOT_OFFICIAL_FORWARD_NOT_LEGACY_CAPITAL_LAYER",
+  "source_run": 47822843263,
+  "source_blobs": {
+    "STATUS.json": "2ac5b4f64a169b6d8e2bfae0f978a994643d3c10",
+    "CORE_ONLY_DAILY.csv": "a953107035fc49ddd6ea54460f73e1fb620d95a2",
+    "CORE_ONLY_TRADES_AND_STATE.csv": "8b137891791fe96927ad78e64b0aad7bded08bdc",
+    "CORE_PLUS_RISK_T5_DAILY.csv": "08e47bf2491d8f5959edfdeb838539214828b47d",
+    "CORE_PLUS_RISK_T5_TRADES_AND_STATE.csv": "609cac2927531f3c3639cbfa9a62bc17e5481a0f",
+    "CORE_PLUS_RISK_T6_DAILY.csv": "2643f6fcbbc2dc2925494cca52490c87109d5832",
+    "CORE_PLUS_RISK_T6_TRADES_AND_STATE.csv": "b17cf3447537848dd5aca60180c52250fa61eab1",
+    "REJECTED_A_ENTRY_GATE.csv": "e3e59fa6213ff08ee98a15e2d999a3554fecce32",
+    "PENDING_A_ENTRY_GATE.csv": "66f40fb86902937545b3f64dccd75386954e307a"
+  },
+  "market_last": "2026-12-04",
+  "boundary": "2026-11-02",
+  "limitations": [
+    "Recovered Occupancy proxy is not exact legacy Core",
+    "stock-like reference is dated 2026-12-06, not PIT historical",
+    "retrospective Risk ledger is not official Forward"
+  ],
+  "summary": [
+    {
+      "account": "CORE_ONLY",
+      "ending_nav": 1,
+      "return_pct": 0,
+      "maxdd_pct": 0,
+      "avg_total_exposure_pct": 0,
+      "avg_core_exposure_pct": 0,
+      "avg_risk_exposure_pct": 0,
+      "core_closed": 0,
+      "risk_closed": 0,
+      "open_positions": 0,
+      "rejected": 0
+    },
+    {
+      "account": "CORE_PLUS_RISK_T5",
+      "ending_nav": 0.9959561418997079,
+      "return_pct": -0.40438581002920637,
+      "maxdd_pct": -0.5236596235464686,
+      "avg_total_exposure_pct": 2.2928378793491673,
+      "avg_core_exposure_pct": 0,
+      "avg_risk_exposure_pct": 2.2928378793491673,
+      "core_closed": 0,
+      "risk_closed": 1,
+      "open_positions": 1,
+      "rejected": 0
+    },
+    {
+      "account": "CORE_PLUS_RISK_T6",
+      "ending_nav": 0.9957378741375105,
+      "return_pct": -0.426212586248953,
+      "maxdd_pct": -0.5454602604341052,
+      "avg_total_exposure_pct": 2.5782829422579145,
+      "avg_core_exposure_pct": 0,
+      "avg_risk_exposure_pct": 2.5782829422579145,
+      "core_closed": 0,
+      "risk_closed": 1,
+      "open_positions": 1,
+      "rejected": 0
+    }
+  ],
+  "daily": [
+    {
+      "account": "CORE_ONLY",
+      "date": "2026-11-03",
+      "nav": 1,
+      "drawdown": 0,
+      "core_exposure": 0,
+      "risk_exposure": 0,
+      "total_exposure": 0
+    },
+    {
+      "account": "CORE_ONLY",
+      "date": "2026-11-04",
+      "nav": 1,
+      "drawdown": 0,
+      "core_exposure": 0,
+      "risk_exposure": 0,
+      "total_exposure": 0
+    },
+    {
+      "account": "CORE_ONLY",
+      "date": "2026-11-05",
+      "nav": 1,
+      "drawdown": 0,
+      "core_exposure": 0,
+      "risk_exposure": 0,
+      "total_exposure": 0
+    },
+    {
+      "account": "CORE_ONLY",
+      "date": "2026-11-06",
+      "nav": 1,
+      "drawdown": 0,
+      "core_exposure": 0,
+      "risk_exposure": 0,
+      "total_exposure": 0
+    },
+    {
+      "account": "CORE_ONLY",
+      "date": "2026-11-09",
+      "nav": 1,
+      "drawdown": 0,
+      "core_exposure": 0,
+      "risk_exposure": 0,
+      "total_exposure": 0
+    },
+    {
+      "account": "CORE_ONLY",
+      "date": "2026-11-10",
+      "nav": 1,
+      "drawdown": 0,
+      "core_exposure": 0,
+      "risk_exposure": 0,
+      "total_exposure": 0
+    },
+    {
+      "account": "CORE_ONLY",
+      "date": "2026-11-11",
+      "nav": 1,
+      "drawdown": 0,
+      "core_exposure": 0,
+      "risk_exposure": 0,
+      "total_exposure": 0
+    },
+    {
+      "account": "CORE_ONLY",
+      "date": "2026-11-12",
+      "nav": 1,
+      "drawdown": 0,
+      "core_exposure": 0,
+      "risk_exposure": 0,
+      "total_exposure": 0
+    },
+    {
+      "account": "CORE_ONLY",
+      "date": "2026-11-13",
+      "nav": 1,
+      "drawdown": 0,
+      "core_exposure": 0,
+      "risk_exposure": 0,
+      "total_exposure": 0
+    },
+    {
+      "account": "CORE_ONLY",
+      "date": "2026-11-16",
+      "nav": 1,
+      "drawdown": 0,
+      "core_exposure": 0,
+      "risk_exposure": 0,
+      "total_exposure": 0
+    },
+    {
+      "account": "CORE_ONLY",
+      "date": "2026-11-17",
+      "nav": 1,
+      "drawdown": 0,
+      "core_exposure": 0,
+      "risk_exposure": 0,
+      "total_exposure": 0
+    },
+    {
+      "account": "CORE_ONLY",
+      "date": "2026-11-18",
+      "nav": 1,
+      "drawdown": 0,
+      "core_exposure": 0,
+      "risk_exposure": 0,
+      "total_exposure": 0
+    },
+    {
+      "account": "CORE_ONLY",
+      "date": "2026-11-19",
+      "nav": 1,
+      "drawdown": 0,
+      "core_exposure": 0,
+      "risk_exposure": 0,
+      "total_exposure": 0
+    },
+    {
+      "account": "CORE_ONLY",
+      "date": "2026-11-20",
+      "nav": 1,
+      "drawdown": 0,
+      "core_exposure": 0,
+      "risk_exposure": 0,
+      "total_exposure": 0
+    },
+    {
+      "account": "CORE_ONLY",
+      "date": "2026-11-23",
+      "nav": 1,
+      "drawdown": 0,
+      "core_exposure": 0,
+      "risk_exposure": 0,
+      "total_exposure": 0
+    },
+    {
+      "account": "CORE_ONLY",
+      "date": "2026-11-24",
+      "nav": 1,
+      "drawdown": 0,
+      "core_exposure": 0,
+      "risk_exposure": 0,
+      "total_exposure": 0
+    },
+    {
+      "account": "CORE_ONLY",
+      "date": "2026-11-25",
+      "nav": 1,
+      "drawdown": 0,
+      "core_exposure": 0,
+      "risk_exposure": 0,
+      "total_exposure": 0
+    },
+    {
+      "account": "CORE_ONLY",
+      "date": "2026-11-27",
+      "nav": 1,
+      "drawdown": 0,
+      "core_exposure": 0,
+      "risk_exposure": 0,
+      "total_exposure": 0
+    },
+    {
+      "account": "CORE_ONLY",
+      "date": "2026-11-30",
+      "nav": 1,
+      "drawdown": 0,
+      "core_exposure": 0,
+      "risk_exposure": 0,
+      "total_exposure": 0
+    },
+    {
+      "account": "CORE_ONLY",
+      "date": "2026-12-01",
+      "nav": 1,
+      "drawdown": 0,
+      "core_exposure": 0,
+      "risk_exposure": 0,
+      "total_exposure": 0
+    },
+    {
+      "account": "CORE_ONLY",
+      "date": "2026-12-02",
+      "nav": 1,
+      "drawdown": 0,
+      "core_exposure": 0,
+      "risk_exposure": 0,
+      "total_exposure": 0
+    },
+    {
+      "account": "CORE_ONLY",
+      "date": "2026-12-03",
+      "nav": 1,
+      "drawdown": 0,
+      "core_exposure": 0,
+      "risk_exposure": 0,
+      "total_exposure": 0
+    },
+    {
+      "account": "CORE_ONLY",
+      "date": "2026-12-04",
+      "nav": 1,
+      "drawdown": 0,
+      "core_exposure": 0,
+      "risk_exposure": 0,
+      "total_exposure": 0
+    },
+    {
+      "account": "CORE_PLUS_RISK_T5",
+      "date": "2026-11-03",
+      "nav": 1,
+      "drawdown": 0,
+      "core_exposure": 0,
+      "risk_exposure": 0,
+      "total_exposure": 0
+    },
+    {
+      "account": "CORE_PLUS_RISK_T5",
+      "date": "2026-11-04",
+      "nav": 1,
+      "drawdown": 0,
+      "core_exposure": 0,
+      "risk_exposure": 0,
+      "total_exposure": 0
+    },
+    {
+      "account": "CORE_PLUS_RISK_T5",
+      "date": "2026-11-05",
+      "nav": 1,
+      "drawdown": 0,
+      "core_exposure": 0,
+      "risk_exposure": 0,
+      "total_exposure": 0
+    },
+    {
+      "account": "CORE_PLUS_RISK_T5",
+      "date": "2026-11-06",
+      "nav": 1,
+      "drawdown": 0,
+      "core_exposure": 0,
+      "risk_exposure": 0,
+      "total_exposure": 0
+    },
+    {
+      "account": "CORE_PLUS_RISK_T5",
+      "date": "2026-11-09",
+      "nav": 1,
+      "drawdown": 0,
+      "core_exposure": 0,
+      "risk_exposure": 0,
+      "total_exposure": 0
+    },
+    {
+      "account": "CORE_PLUS_RISK_T5",
+      "date": "2026-11-10",
+      "nav": 1,
+      "drawdown": 0,
+      "core_exposure": 0,
+      "risk_exposure": 0,
+      "total_exposure": 0
+    },
+    {
+      "account": "CORE_PLUS_RISK_T5",
+      "date": "2026-11-11",
+      "nav": 1.0007237150706962,
+      "drawdown": 0,
+      "core_exposure": 0,
+      "risk_exposure": 0.06734164557357583,
+      "total_exposure": 0.06734164557357583
+    },
+    {
+      "account": "CORE_PLUS_RISK_T5",
+      "date": "2026-11-12",
+      "nav": 1.0011436485067793,
+      "drawdown": 0,
+      "core_exposure": 0,
+      "risk_exposure": 0.06773285259771263,
+      "total_exposure": 0.06773285259771263
+    },
+    {
+      "account": "CORE_PLUS_RISK_T5",
+      "date": "2026-11-13",
+      "nav": 1.0003975965511849,
+      "drawdown": -0.0007451997090598406,
+      "core_exposure": 0,
+      "risk_exposure": 0.06703760929559603,
+      "total_exposure": 0.06703760929559603
+    },
+    {
+      "account": "CORE_PLUS_RISK_T5",
+      "date": "2026-11-16",
+      "nav": 0.9992896870602426,
+      "drawdown": -0.001851843588382085,
+      "core_exposure": 0,
+      "risk_exposure": 0.0660032366799889,
+      "total_exposure": 0.0660032366799889
+    },
+    {
+      "account": "CORE_PLUS_RISK_T5",
+      "date": "2026-11-17",
+      "nav": 0.998847760727289,
+      "drawdown": -0.00229326509029415,
+      "core_exposure": 0,
+      "risk_exposure": 0,
+      "total_exposure": 0
+    },
+    {
+      "account": "CORE_PLUS_RISK_T5",
+      "date": "2026-11-18",
+      "nav": 0.998847760727289,
+      "drawdown": -0.00229326509029415,
+      "core_exposure": 0,
+      "risk_exposure": 0,
+      "total_exposure": 0
+    },
+    {
+      "account": "CORE_PLUS_RISK_T5",
+      "date": "2026-11-19",
+      "nav": 0.998847760727289,
+      "drawdown": -0.00229326509029415,
+      "core_exposure": 0,
+      "risk_exposure": 0,
+      "total_exposure": 0
+    },
+    {
+      "account": "CORE_PLUS_RISK_T5",
+      "date": "2026-11-20",
+      "nav": 0.998847760727289,
+      "drawdown": -0.00229326509029415,
+      "core_exposure": 0,
+      "risk_exposure": 0,
+      "total_exposure": 0
+    },
+    {
+      "account": "CORE_PLUS_RISK_T5",
+      "date": "2026-11-23",
+      "nav": 0.998847760727289,
+      "drawdown": -0.00229326509029415,
+      "core_exposure": 0,
+      "risk_exposure": 0,
+      "total_exposure": 0
+    },
+    {
+      "account": "CORE_PLUS_RISK_T5",
+      "date": "2026-11-24",
+      "nav": 0.998847760727289,
+      "drawdown": -0.00229326509029415,
+      "core_exposure": 0,
+      "risk_exposure": 0,
+      "total_exposure": 0
+    },
+    {
+      "account": "CORE_PLUS_RISK_T5",
+      "date": "2026-11-25",
+      "nav": 0.998847760727289,
+      "drawdown": -0.00229326509029415,
+      "core_exposure": 0,
+      "risk_exposure": 0,
+      "total_exposure": 0
+    },
+    {
+      "account": "CORE_PLUS_RISK_T5",
+      "date": "2026-11-27",
+      "nav": 0.998847760727289,
+      "drawdown": -0.00229326509029415,
+      "core_exposure": 0,
+      "risk_exposure": 0,
+      "total_exposure": 0
+    },
+    {
+      "account": "CORE_PLUS_RISK_T5",
+      "date": "2026-11-30",
+      "nav": 0.998847760727289,
+      "drawdown": -0.00229326509029415,
+      "core_exposure": 0,
+      "risk_exposure": 0,
+      "total_exposure": 0
+    },
+    {
+      "account": "CORE_PLUS_RISK_T5",
+      "date": "2026-12-01",
+      "nav": 0.9981042016001967,
+      "drawdown": -0.0030359748185146973,
+      "core_exposure": 0,
+      "risk_exposure": 0.06597135998675606,
+      "total_exposure": 0.06597135998675606
+    },
+    {
+      "account": "CORE_PLUS_RISK_T5",
+      "date": "2026-12-02",
+      "nav": 0.9974983386077512,
+      "drawdown": -0.0036411457081759746,
+      "core_exposure": 0,
+      "risk_exposure": 0.0654040473758317,
+      "total_exposure": 0.0654040473758317
+    },
+    {
+      "account": "CORE_PLUS_RISK_T5",
+      "date": "2026-12-03",
+      "nav": 0.9959010634458493,
+      "drawdown": -0.0052365962354646856,
+      "core_exposure": 0,
+      "risk_exposure": 0.06390509636921715,
+      "total_exposure": 0.06390509636921715
+    },
+    {
+      "account": "CORE_PLUS_RISK_T5",
+      "date": "2026-12-04",
+      "nav": 0.9959561418997079,
+      "drawdown": -0.005181580700040933,
+      "core_exposure": 0,
+      "risk_exposure": 0.06395686437163002,
+      "total_exposure": 0.06395686437163002
+    },
+    {
+      "account": "CORE_PLUS_RISK_T6",
+      "date": "2026-11-03",
+      "nav": 1,
+      "drawdown": 0,
+      "core_exposure": 0,
+      "risk_exposure": 0,
+      "total_exposure": 0
+    },
+    {
+      "account": "CORE_PLUS_RISK_T6",
+      "date": "2026-11-04",
+      "nav": 1,
+      "drawdown": 0,
+      "core_exposure": 0,
+      "risk_exposure": 0,
+      "total_exposure": 0
+    },
+    {
+      "account": "CORE_PLUS_RISK_T6",
+      "date": "2026-11-05",
+      "nav": 1,
+      "drawdown": 0,
+      "core_exposure": 0,
+      "risk_exposure": 0,
+      "total_exposure": 0
+    },
+    {
+      "account": "CORE_PLUS_RISK_T6",
+      "date": "2026-11-06",
+      "nav": 1,
+      "drawdown": 0,
+      "core_exposure": 0,
+      "risk_exposure": 0,
+      "total_exposure": 0
+    },
+    {
+      "account": "CORE_PLUS_RISK_T6",
+      "date": "2026-11-09",
+      "nav": 1,
+      "drawdown": 0,
+      "core_exposure": 0,
+      "risk_exposure": 0,
+      "total_exposure": 0
+    },
+    {
+      "account": "CORE_PLUS_RISK_T6",
+      "date": "2026-11-10",
+      "nav": 1,
+      "drawdown": 0,
+      "core_exposure": 0,
+      "risk_exposure": 0,
+      "total_exposure": 0
+    },
+    {
+      "account": "CORE_PLUS_RISK_T6",
+      "date": "2026-11-11",
+      "nav": 1.0007237150706962,
+      "drawdown": 0,
+      "core_exposure": 0,
+      "risk_exposure": 0.06734164557357583,
+      "total_exposure": 0.06734164557357583
+    },
+    {
+      "account": "CORE_PLUS_RISK_T6",
+      "date": "2026-11-12",
+      "nav": 1.0011436485067793,
+      "drawdown": 0,
+      "core_exposure": 0,
+      "risk_exposure": 0.06773285259771263,
+      "total_exposure": 0.06773285259771263
+    },
+    {
+      "account": "CORE_PLUS_RISK_T6",
+      "date": "2026-11-13",
+      "nav": 1.0003975965511849,
+      "drawdown": -0.0007451997090598406,
+      "core_exposure": 0,
+      "risk_exposure": 0.06703760929559603,
+      "total_exposure": 0.06703760929559603
+    },
+    {
+      "account": "CORE_PLUS_RISK_T6",
+      "date": "2026-11-16",
+      "nav": 0.9992896870602426,
+      "drawdown": -0.001851843588382085,
+      "core_exposure": 0,
+      "risk_exposure": 0.0660032366799889,
+      "total_exposure": 0.0660032366799889
+    },
+    {
+      "account": "CORE_PLUS_RISK_T6",
+      "date": "2026-11-17",
+      "nav": 0.9989144273939556,
+      "drawdown": -0.002226674579765442,
+      "core_exposure": 0,
+      "risk_exposure": 0.0656523644690119,
+      "total_exposure": 0.0656523644690119
+    },
+    {
+      "account": "CORE_PLUS_RISK_T6",
+      "date": "2026-11-18",
+      "nav": 0.9986288592552883,
+      "drawdown": -0.002511916501934386,
+      "core_exposure": 0,
+      "risk_exposure": 0,
+      "total_exposure": 0
+    },
+    {
+      "account": "CORE_PLUS_RISK_T6",
+      "date": "2026-11-19",
+      "nav": 0.9986288592552883,
+      "drawdown": -0.002511916501934386,
+      "core_exposure": 0,
+      "risk_exposure": 0,
+      "total_exposure": 0
+    },
+    {
+      "account": "CORE_PLUS_RISK_T6",
+      "date": "2026-11-20",
+      "nav": 0.9986288592552883,
+      "drawdown": -0.002511916501934386,
+      "core_exposure": 0,
+      "risk_exposure": 0,
+      "total_exposure": 0
+    },
+    {
+      "account": "CORE_PLUS_RISK_T6",
+      "date": "2026-11-23",
+      "nav": 0.9986288592552883,
+      "drawdown": -0.002511916501934386,
+      "core_exposure": 0,
+      "risk_exposure": 0,
+      "total_exposure": 0
+    },
+    {
+      "account": "CORE_PLUS_RISK_T6",
+      "date": "2026-11-24",
+      "nav": 0.9986288592552883,
+      "drawdown": -0.002511916501934386,
+      "core_exposure": 0,
+      "risk_exposure": 0,
+      "total_exposure": 0
+    },
+    {
+      "account": "CORE_PLUS_RISK_T6",
+      "date": "2026-11-25",
+      "nav": 0.9986288592552883,
+      "drawdown": -0.002511916501934386,
+      "core_exposure": 0,
+      "risk_exposure": 0,
+      "total_exposure": 0
+    },
+    {
+      "account": "CORE_PLUS_RISK_T6",
+      "date": "2026-11-27",
+      "nav": 0.9986288592552883,
+      "drawdown": -0.002511916501934386,
+      "core_exposure": 0,
+      "risk_exposure": 0,
+      "total_exposure": 0
+    },
+    {
+      "account": "CORE_PLUS_RISK_T6",
+      "date": "2026-11-30",
+      "nav": 0.9986288592552883,
+      "drawdown": -0.002511916501934386,
+      "core_exposure": 0,
+      "risk_exposure": 0,
+      "total_exposure": 0
+    },
+    {
+      "account": "CORE_PLUS_RISK_T6",
+      "date": "2026-12-01",
+      "nav": 0.9978854630821454,
+      "drawdown": -0.0032544634623548063,
+      "core_exposure": 0,
+      "risk_exposure": 0.06597135998675607,
+      "total_exposure": 0.06597135998675607
+    },
+    {
+      "account": "CORE_PLUS_RISK_T6",
+      "date": "2026-12-02",
+      "nav": 0.997279732866992,
+      "drawdown": -0.003859501726400927,
+      "core_exposure": 0,
+      "risk_exposure": 0.0654040473758317,
+      "total_exposure": 0.0654040473758317
+    },
+    {
+      "account": "CORE_PLUS_RISK_T6",
+      "date": "2026-12-03",
+      "nav": 0.9956828077543147,
+      "drawdown": -0.005454602604341052,
+      "core_exposure": 0,
+      "risk_exposure": 0.06390509636921715,
+      "total_exposure": 0.06390509636921715
+    },
+    {
+      "account": "CORE_PLUS_RISK_T6",
+      "date": "2026-12-04",
+      "nav": 0.9957378741375105,
+      "drawdown": -0.0053995991257913545,
+      "core_exposure": 0,
+      "risk_exposure": 0.06395686437163003,
+      "total_exposure": 0.06395686437163003
+    }
+  ],
+  "trades": [
+    {
+      "account": "CORE_PLUS_RISK_T5",
+      "kind": "RISK",
+      "variant": "RISK-NEXT-OPEN",
+      "symbol": "DAC",
+      "signal_date": "2026-11-10",
+      "entry_date": "2026-11-11",
+      "exit_date": "2026-11-17",
+      "entry_price": "149.23",
+      "exit_price": "146.8",
+      "net_return": "-0.017283589090665297",
+      "status": "CLOSED"
+    },
+    {
+      "account": "CORE_PLUS_RISK_T5",
+      "kind": "RISK",
+      "variant": "RISK-NEXT-OPEN",
+      "symbol": "FBP",
+      "signal_date": "2026-11-30",
+      "entry_date": "2026-12-01",
+      "exit_date": "",
+      "entry_price": "24.18",
+      "exit_price": "",
+      "net_return": "",
+      "status": "OPEN"
+    },
+    {
+      "account": "CORE_PLUS_RISK_T6",
+      "kind": "RISK",
+      "variant": "RISK-T6",
+      "symbol": "DAC",
+      "signal_date": "2026-11-10",
+      "entry_date": "2026-11-11",
+      "exit_date": "2026-11-18",
+      "entry_price": "149.23",
+      "exit_price": "146.31",
+      "net_return": "-0.02056711117067611",
+      "status": "CLOSED"
+    },
+    {
+      "account": "CORE_PLUS_RISK_T6",
+      "kind": "RISK",
+      "variant": "RISK-T6",
+      "symbol": "FBP",
+      "signal_date": "2026-11-30",
+      "entry_date": "2026-12-01",
+      "exit_date": "",
+      "entry_price": "24.18",
+      "exit_price": "",
+      "net_return": "",
+      "status": "OPEN"
+    }
+  ],
+  "rejected_a": [
+    {
+      "mechanism": "A",
+      "symbol": "ABT",
+      "signal_date": "2026-12-01",
+      "entry_date": "2026-12-02",
+      "rank": "149",
+      "entry_pos": "0.2070338420703388",
+      "width_entry": "0.14335996955859961",
+      "stopatr": "1.1035544374464668",
+      "occupancy": "0.25",
+      "lower_wick": "0.09465410099180657",
+      "box_id": "ABT:2026-11-25",
+      "status": "REJECT_NEXT_OPEN_GATE",
+      "reasons": [
+        "开盘位置",
+        "StopATR"
+      ]
+    },
+    {
+      "mechanism": "A",
+      "symbol": "AMGN",
+      "signal_date": "2026-11-18",
+      "entry_date": "2026-11-19",
+      "rank": "83",
+      "entry_pos": "0.18135867367569794",
+      "width_entry": "0.11152198421646006",
+      "stopatr": "0.7586985532416151",
+      "occupancy": "0.5",
+      "lower_wick": "0.1682138878574074",
+      "box_id": "AMGN:2026-11-17",
+      "status": "REJECT_NEXT_OPEN_GATE",
+      "reasons": [
+        "箱体宽度"
+      ]
+    },
+    {
+      "mechanism": "A",
+      "symbol": "BAC",
+      "signal_date": "2026-11-05",
+      "entry_date": "2026-11-06",
+      "rank": "42",
+      "entry_pos": "0.06423611111111069",
+      "width_entry": "0.11626968106580537",
+      "stopatr": "0.27507472014640655",
+      "occupancy": "0.5",
+      "lower_wick": "0.0",
+      "box_id": "BAC:2026-11-04",
+      "status": "REJECT_NEXT_OPEN_GATE",
+      "reasons": [
+        "箱体宽度",
+        "StopATR"
+      ]
+    },
+    {
+      "mechanism": "A",
+      "symbol": "CSX",
+      "signal_date": "2026-11-20",
+      "entry_date": "2026-11-23",
+      "rank": "202",
+      "entry_pos": "0.13541666666666577",
+      "width_entry": "0.0774505849132714",
+      "stopatr": "0.4415832447156252",
+      "occupancy": "0.5",
+      "lower_wick": "0.07333333333333296",
+      "box_id": "CSX:2026-11-19",
+      "status": "REJECT_NEXT_OPEN_GATE",
+      "reasons": [
+        "箱体宽度",
+        "StopATR"
+      ]
+    },
+    {
+      "mechanism": "A",
+      "symbol": "INTU",
+      "signal_date": "2026-11-17",
+      "entry_date": "2026-11-18",
+      "rank": "130",
+      "entry_pos": "-0.03412594545496712",
+      "width_entry": "0.1494981096408319",
+      "stopatr": "-0.12199950166700335",
+      "occupancy": "0.5",
+      "lower_wick": "0.04380225960006973",
+      "box_id": "INTU:2026-11-16",
+      "status": "REJECT_NEXT_OPEN_GATE",
+      "reasons": [
+        "开盘位置",
+        "StopATR"
+      ]
+    },
+    {
+      "mechanism": "A",
+      "symbol": "KDP",
+      "signal_date": "2026-11-17",
+      "entry_date": "2026-11-18",
+      "rank": "144",
+      "entry_pos": "0.12650602409638526",
+      "width_entry": "0.119734564339296",
+      "stopatr": "0.4233977159748646",
+      "occupancy": "0.25",
+      "lower_wick": "0.13011152416356678",
+      "box_id": "KDP:2026-11-12",
+      "status": "REJECT_NEXT_OPEN_GATE",
+      "reasons": [
+        "箱体宽度",
+        "StopATR"
+      ]
+    },
+    {
+      "mechanism": "A",
+      "symbol": "LIN",
+      "signal_date": "2026-11-20",
+      "entry_date": "2026-11-23",
+      "rank": "86",
+      "entry_pos": "0.32556872360713784",
+      "width_entry": "0.07216444173564278",
+      "stopatr": "1.292053463906877",
+      "occupancy": "0.25",
+      "lower_wick": "0.158985462418806",
+      "box_id": "LIN:2026-11-17",
+      "status": "REJECT_NEXT_OPEN_GATE",
+      "reasons": [
+        "开盘位置",
+        "箱体宽度",
+        "StopATR"
+      ]
+    },
+    {
+      "mechanism": "A",
+      "symbol": "TJX",
+      "signal_date": "2026-11-05",
+      "entry_date": "2026-11-06",
+      "rank": "137",
+      "entry_pos": "-0.09377593360996062",
+      "width_entry": "0.08900214196026282",
+      "stopatr": "-0.3041197944216812",
+      "occupancy": "0.5",
+      "lower_wick": "0.01631419939576934",
+      "box_id": "TJX:2026-11-04",
+      "status": "REJECT_NEXT_OPEN_GATE",
+      "reasons": [
+        "开盘位置",
+        "箱体宽度",
+        "StopATR"
+      ]
+    }
+  ],
+  "pending_a": [
+    {
+      "mechanism": "A",
+      "symbol": "UBER",
+      "signal_date": "2026-12-04",
+      "entry_date": "",
+      "rank": "87",
+      "lower": "63.29",
+      "upper": "71.26",
+      "box_id": "UBER:2026-12-03",
+      "occupancy": "0.5",
+      "lower_wick": "0.0625",
+      "status": "PENDING_NEXT_OPEN_GATE"
+    }
+  ],
+  "signals": 0
+}
