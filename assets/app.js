@@ -521,11 +521,33 @@ function renderForward(){
     if(receipt){
       $("#forwardNote").insertAdjacentHTML("beforeend","<br><b>最近已核实的检查：</b> "+esc(receipt.checked_at_utc)+" UTC · "+esc(receipt.engine_execution)+" · Longbridge "+(receipt.longbridge_ready?"READY":"NOT READY")+" · Massive "+(receipt.massive_ready?"READY":"NOT READY")+" · MarketParquet "+(receipt.marketparquet_ready?"READY":"NOT READY"));
     }
-    $("#forwardNote").insertAdjacentHTML("beforeend","<br><b>恢复顺序：</b> 配置私有研究库行情凭证 → 首次真实盘后扫描 → 核验 RUNS / NAV / TRADES → 同步 Dashboard。不得用历史数据冒充正式 Forward。");
+    $("#forwardNote").insertAdjacentHTML("beforeend","<br><b>恢复顺序：</b> 旧 Longbridge 账本保留为待启用；Massive 新账户独立记录，见下方。不得用历史数据冒充正式 Forward。");
   }
   renderRecoveredCoreForward();
   renderRecoveredCoreRetrospective();
   renderBoxV5Archive();
+  renderMassiveProspective();
+}
+
+async function renderMassiveProspective(){
+  if($("#massiveProspective"))return;
+  $("#forwardNote").insertAdjacentHTML("afterend",'<div class="card section" id="massiveProspective"><h2>Risk V1 · Massive 纸面前向（新独立账户）</h2><div class="tiny">T+5 主线 / T+6 执行对照 · 自 2026-12-08 起真实盘后扫描；不承接历史回填或旧 Longbridge 账户，不代表券商成交。</div><div id="massiveProspectiveStatus" class="note">读取中…</div><div id="massiveProspectiveMetrics" class="tablewrap"></div><div id="massiveProspectiveChart" class="chart" style="display:none"></div><div id="massiveProspectivePositions" class="tablewrap"></div><div id="massiveProspectiveTrades" class="tablewrap"></div></div>');
+  try {
+    const d=await json("data/massive_prospective_forward.json");
+    if(d.classification!=="MASSIVE_PROVIDER_PROSPECTIVE_PAPER_V1"||d.schema!=="RISK_V1_MASSIVE_DASHBOARD_V1")throw Error("数据分类不匹配");
+    const variants=["RISK-NEXT-OPEN","RISK-T6"],labels={"RISK-NEXT-OPEN":"Strict T+5","RISK-T6":"T+6"};
+    const dates=[...new Set(d.daily.map(r=>r.date))];
+    if(dates.length!==d.session_count||d.daily.length!==2*d.session_count||d.daily.some(r=>r.date<d.first_eligible_session||!variants.includes(r.variant)||!Number.isFinite(r.nav)||r.nav<=0))throw Error("净值日期、行数或数值校验失败");
+    $("#massiveProspectiveStatus").textContent=(d.session_count?"最近已同步市场日 "+d.last_market_date+" · "+d.session_count+" 个真实盘后观测":"39 日净值一致性预检通过；尚无真实前向观测。")+"；"+(d.sync_note||"");
+    if(!d.session_count){$("#massiveProspectiveMetrics").innerHTML="<p>暂无前向净值、持仓或交易记录。初始账户净值 1 不视作实际扫描。</p>";return;}
+    const traces=variants.map((v,i)=>{const rows=d.daily.filter(r=>r.variant===v);return {x:rows.map(r=>r.date),y:rows.map(r=>r.nav),name:labels[v],type:"scatter",mode:"lines+markers",line:{width:2.5,color:i?"#a78bfa":COLORS.strict}}});
+    $("#massiveProspectiveChart").style.display="block";
+    Plotly.react("massiveProspectiveChart",traces,{...baseLayout,xaxis:boundedX(dates,null,true),yaxis:{...baseLayout.yaxis,title:"前向纸面 NAV",fixedrange:true}},plotCfg);
+    const latest=d.daily.filter(r=>r.date===d.last_market_date);
+    $("#massiveProspectiveMetrics").innerHTML=table(latest,[["版本",r=>labels[r.variant]],["NAV",r=>fmt(r.nav,4)],["累计收益",r=>pct((r.nav-1)*100)],["当前回撤",r=>pct(r.drawdown*100)],["资金暴露",r=>pct(r.exposure*100)],["持仓",r=>r.active_slots],["待入场",r=>r.planned_slots],["累计平仓",r=>r.closed_trades]]);
+    $("#massiveProspectivePositions").innerHTML="<h3>当前持仓与计划</h3>"+(d.positions.length?table(d.positions,[["版本",r=>labels[r.variant]],["股票",r=>esc(r.symbol)],["槽位",r=>r.slot],["状态",r=>esc(r.status)],["信号",r=>esc(r.signal_date)],["入场",r=>esc(r.entry_date)],["退出",r=>esc(r.exit_date)],["入场价",r=>fmt(r.entry_price,2)]]):"<p>无持仓或待入场计划。</p>");
+    $("#massiveProspectiveTrades").innerHTML="<h3>已平仓交易</h3>"+(d.closed_trades.length?table(d.closed_trades.slice().reverse(),[["版本",r=>labels[r.variant]],["股票",r=>esc(r.symbol)],["入场",r=>esc(r.entry_date)],["退出",r=>esc(r.exit_date)],["净收益",r=>pct(r.net_return*100)]]):"<p>暂无平仓交易。</p>");
+  }catch(e){$("#massiveProspectiveStatus").textContent="Massive 前向数据暂不可用："+String(e.message||e);}
 }
 
 async function renderBoxV5Archive(){
