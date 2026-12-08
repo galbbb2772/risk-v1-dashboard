@@ -157,7 +157,7 @@ function bindTabs(){
   });
 }
 
-let S,RISK,TBILL,MODEL,ANNUAL,MONTHLY,TRADES,FSTAT,FNAV,FTR,ACCOUNT,SPEC,EXEC,LEGACY,LEGACYDD,VERS,CAM,CMC,CAPAN,CRS,CDDA,CDDE,CCORR,CREG,CWORST,CRISIS,CAPDAILY,RCSTAT,RCSUM,RCDAILY,RCTRADES,RCSIGNALS;
+let S,RISK,TBILL,MODEL,ANNUAL,MONTHLY,TRADES,FSTAT,FNAV,FTR,ACCOUNT,SPEC,EXEC,LEGACY,LEGACYDD,VERS,CAM,CMC,CAPAN,CRS,CDDA,CDDE,CCORR,CREG,CWORST,CRISIS,CAPDAILY,RCSTAT,RCSUM,RCDAILY,RCTRADES,RCSIGNALS,ORIGINAL_TRACES;
 let historyRange,capitalRange=null;
 
 function renderHistory(range){
@@ -172,6 +172,10 @@ function renderHistory(range){
     {x:LEGACY.map(r=>r.date),y:LEGACY.map(r=>1+num(r.legacy_risk_v1_3m)/100),name:"Same-Close + 3M Treasury · monthly evidence",type:"scatter",mode:"lines+markers",marker:{size:4},line:{width:1.7,dash:"dash",color:COLORS.legacyTbill}},
     {x:LEGACY.map(r=>r.date),y:LEGACY.map(r=>1+num(r.exposure_100)/100),name:"100% Stock Exposure · monthly evidence",type:"scatter",mode:"lines+markers",marker:{size:4},line:{width:1.6,dash:"dot",color:COLORS.full}}
   ];
+  const archived=ORIGINAL_TRACES.classification==="ORIGINAL_REPORT_TRACE_ARCHIVE_NOT_NEW_BACKTEST"?ORIGINAL_TRACES.series.filter(r=>r.variant!=="RISK-SAME-CLOSE"):[];
+  const archivedLabel={"RISK-FIXED3":"Fixed3 · original report points","RISK-11-14-SAME-CLOSE":"11/14 · original report points"};
+  const archivedColor={"RISK-FIXED3":"#e5a44d","RISK-11-14-SAME-CLOSE":"#e879a5"};
+  archived.forEach(r=>traces.push({x:r.rows.map(x=>x.date),y:r.rows.map(x=>x.nav),name:archivedLabel[r.variant],type:"scatter",mode:"markers",marker:{size:2.5,color:archivedColor[r.variant]},hovertemplate:"%{x}<br>NAV %{y:.4f}<extra></extra>"}));
   const lay={...baseLayout,xaxis:{...boundedX(dates,safe,true),title:"Market date"},yaxis:{...baseLayout.yaxis,title:"NAV multiple",fixedrange:true}};
   Plotly.react("historyChart",traces,lay,plotCfg);
   const dd=[
@@ -182,6 +186,7 @@ function renderHistory(range){
     {x:LEGACYDD.map(r=>r.date),y:LEGACYDD.map(r=>num(r.legacy_risk_v1_3m)),name:"Same-Close + 3M · monthly DD",type:"scatter",mode:"lines",line:{width:1.5,dash:"dash",color:COLORS.legacyTbill}},
     {x:LEGACYDD.map(r=>r.date),y:LEGACYDD.map(r=>num(r.exposure_100)),name:"100% Exposure · monthly DD",type:"scatter",mode:"lines",line:{width:1.5,dash:"dot",color:COLORS.full}}
   ];
+  archived.forEach(r=>dd.push({x:r.rows.map(x=>x.date),y:r.rows.map(x=>x.drawdown*100),name:archivedLabel[r.variant],type:"scatter",mode:"markers",marker:{size:2.5,color:archivedColor[r.variant]}}));
   Plotly.react("historyDDChart",dd,{...baseLayout,xaxis:boundedX(dates,safe,false),yaxis:{...baseLayout.yaxis,title:"Drawdown %",ticksuffix:"%",fixedrange:true}},plotCfg);
   const applyVisibleY=safe=>{
     historyRange=safe;$("#historyStart").value=safe[0];$("#historyEnd").value=safe[1];
@@ -203,7 +208,7 @@ function renderHistory(range){
     metric("100% Exposure MaxDD","-24.13%","bad"),
     metric("历史交易",S.historical.selected_trades)
   ].join("");
-  $("#versionTable").innerHTML=table(VERS,[["版本",r=>esc(r.label)],["分类",r=>esc(r.class)],["CAGR",r=>pct(r.cagr_pct)],["MaxDD",r=>pct(r.max_dd_pct)],["Sharpe",r=>fmt(r.sharpe,2)],["曲线证据",r=>r.curve_available?"<span class='pill'>有</span>":"<span class='pill'>指标-only</span>"],["状态",r=>esc(r.status)]]);
+  $("#versionTable").innerHTML=table(VERS,[["版本",r=>esc(r.label)],["分类",r=>esc(r.class)],["CAGR",r=>pct(r.cagr_pct)],["MaxDD",r=>pct(r.max_dd_pct)],["Sharpe",r=>fmt(r.sharpe,2)],["曲线证据",r=>r.curve_granularity?esc(r.curve_granularity):(r.curve_available?"<span class='pill'>有</span>":"<span class='pill'>指标-only</span>")],["状态",r=>esc(r.status)]]);
 }
 function setHistoryWindow(range){
   const dates=EXEC.map(r=>r.date),safe=clampRange(dates,range[0],range[1],30);
@@ -564,13 +569,13 @@ function renderRules(){
 
 (async()=>{
   bindTabs();
-  [S,RISK,TBILL,MODEL,ANNUAL,MONTHLY,TRADES,FSTAT,FNAV,FTR,ACCOUNT,SPEC,EXEC,LEGACY,LEGACYDD,VERS,CAM,CMC,CAPAN,CRS,CDDA,CDDE,CCORR,CREG,CWORST,CRISIS,CAPDAILY,RCSTAT,RCSUM,RCDAILY,RCTRADES,RCSIGNALS]=await Promise.all([
+  [S,RISK,TBILL,MODEL,ANNUAL,MONTHLY,TRADES,FSTAT,FNAV,FTR,ACCOUNT,SPEC,EXEC,LEGACY,LEGACYDD,VERS,CAM,CMC,CAPAN,CRS,CDDA,CDDE,CCORR,CREG,CWORST,CRISIS,CAPDAILY,RCSTAT,RCSUM,RCDAILY,RCTRADES,RCSIGNALS,ORIGINAL_TRACES]=await Promise.all([
     json("data/summary.json"),csv("data/risk_daily_mtm.csv"),csv("data/treasury_daily_nav.csv"),csv("data/model_metrics.csv"),csv("data/annual_returns.csv"),csv("data/monthly_vs_indices.csv"),csv("data/trades_308.csv"),
     json("data/forward_status.json"),csv("data/forward_daily_nav.csv"),csv("data/forward_trades.csv"),json("data/account_state.json"),json("data/strategy_spec.json"),
     csv("data/execution_variants_daily.csv"),csv("data/legacy_monthly_cumulative_pct.csv"),csv("data/legacy_monthly_drawdown_pct.csv"),json("data/version_registry.json"),
     json("data/capital_audit_metrics.json"),csv("data/capital_marginal_curve.csv"),csv("data/capital_annual_performance.csv"),csv("data/capital_return_sources.csv"),
     csv("data/capital_drawdown_attribution.csv"),csv("data/capital_drawdown_episodes.csv"),csv("data/capital_correlation_summary.csv"),csv("data/capital_market_regime_summary.csv"),csv("data/capital_worst_20_days.csv"),csv("data/crisis_windows.csv"),csv("data/capital_daily_curve.csv"),
-    json("data/recovered_core_status.json"),csv("data/recovered_core_account_summary.csv"),csv("data/recovered_core_daily.csv"),csv("data/recovered_core_trades.csv"),csv("data/recovered_core_signals.csv")
+    json("data/recovered_core_status.json"),csv("data/recovered_core_account_summary.csv"),csv("data/recovered_core_daily.csv"),csv("data/recovered_core_trades.csv"),csv("data/recovered_core_signals.csv"),json("data/original_portfolio_risk_chart_traces.json")
   ]);
   $("#asof").textContent="HIST "+S.historical_window.end+" · RISK FWD "+(FSTAT.official_nav_rows?FNAV.at(-1)?.date:"PENDING")+" · CORE FWD "+(RCSTAT.market_last||"PENDING");
   renderHistory([EXEC[0].date,EXEC.at(-1).date]);bindHistory();
