@@ -544,10 +544,14 @@ async function renderBoxV5Archive(){
       [["RISK-FIXED3","Fixed3","#e5a44d"],["RISK-SAME-CLOSE","Same-Close","#6bc2ca"]].forEach(([v,name,color])=>{const rows=legacy.daily.filter(r=>r.variant===v);traces.push({x:rows.map(r=>r.date),y:rows.map(r=>r.nav),name,type:"scatter",mode:"lines",line:{width:2,color}});});
       const rows=legacy.cash.daily;traces.push({x:rows.map(r=>r.date),y:rows.map(r=>r.nav),name:"Same-Close + 3M",type:"scatter",mode:"lines",line:{width:2,dash:"dot",color:"#6bc2ca"}});
     }
+    const cons=d.conservative;
+    const consValid=cons?.classification==="RETROSPECTIVE_RESEARCH_ONLY_NOT_OFFICIAL_FORWARD"&&cons.daily.length===39;
+    if(consValid)traces.push({x:cons.daily.map(r=>r.date),y:cons.daily.map(r=>r.nav),name:"11/14 Conservative",type:"scatter",mode:"lines",line:{width:2,color:"#e879a5"}});
     Plotly.react("boxV5ArchiveChart",traces,{...baseLayout,xaxis:boundedX(d.daily.map(r=>r.date).filter((v,i,a)=>a.indexOf(v)===i),null,true),yaxis:{...baseLayout.yaxis,title:"研究 NAV",fixedrange:true}},plotCfg);
     $("#boxV5ArchiveMetrics").innerHTML=table(d.cost,[["版本",r=>esc(r.variant)],["成本 bps",r=>r.cost_bps],["NAV",r=>fmt(r.nav,4)],["收益",r=>pct(r.return_pct)],["MaxDD",r=>pct(r.maxdd_pct)],["平均暴露",r=>pct(r.avg_exposure_pct)],["平仓",r=>r.closed]]);
     if(cashValid) {$("#boxV5ArchiveMetrics").insertAdjacentHTML("beforeend", '<h3>3M 闲置资金研究层</h3><div class="tiny">年度固定模拟计息率 '+fmt(cash.annual_rate*100,5)+'%；不是实际美债投资收益，不计入正式 Forward。</div>'+table(cash.summary,[["版本",r=>esc(r.variant)+" + 3M"],["NAV",r=>fmt(r.nav,4)],["收益",r=>pct(r.return_pct)],["MaxDD",r=>pct(r.maxdd_pct)],["收益增量(pp)",r=>fmt(r.increment_pct,3)]]));}
     if(legacyValid) $("#boxV5ArchiveMetrics").insertAdjacentHTML("beforeend",'<h3>历史执行对照：Fixed3 / Same-Close</h3><p class="tiny">Fixed3 边界匹配 11/12；Same-Close 假设信号收盘价成交，不是可执行 Forward。3M 为按恢复计息规则的模拟收益。</p>'+table(legacy.cost,[["版本",r=>esc(r.variant)],["成本 bps",r=>r.cost_bps],["NAV",r=>fmt(r.nav,4)],["收益",r=>pct(r.return_pct)],["MaxDD",r=>pct(r.maxdd_pct)],["平均暴露",r=>pct(r.avg_exposure_pct)],["平仓",r=>r.closed]])+table([legacy.cash.summary],[["版本",r=>esc(r.variant)+" + 3M"],["NAV",r=>fmt(r.nav,4)],["收益",r=>pct(r.return_pct)],["MaxDD",r=>pct(r.maxdd_pct)],["收益增量(pp)",r=>fmt(r.increment_pct,3)]]));
+    if(consValid) $("#boxV5ArchiveMetrics").insertAdjacentHTML("beforeend",'<h3>11/14 保守风控</h3><p class="tiny">原报告阈值恢复，历史逐笔身份未获独立验证；收盘成交假设。历史 CAGR 10.59%，MaxDD -9.02%。</p>'+table(cons.cost,[["版本",r=>esc(r.variant)],["成本 bps",r=>r.cost_bps],["NAV",r=>fmt(r.nav,4)],["收益",r=>pct(r.return_pct)],["MaxDD",r=>pct(r.maxdd_pct)],["平均暴露",r=>pct(r.avg_exposure_pct)],["平仓",r=>r.closed]]));
   } catch(e){
     $("#boxV5ArchiveStatus").textContent="研究快照暂不可用："+String(e.message||e);
   }
