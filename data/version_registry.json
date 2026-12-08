@@ -7,7 +7,8 @@
     "max_dd_pct": -15.46,
     "sharpe": 0.86,
     "status": "REFERENCE_ONLY",
-    "curve_available": false
+    "curve_available": true,
+    "curve_granularity": "原报告1793点"
   },
   {
     "id": "RISK-V1-10-14",
@@ -27,8 +28,9 @@
     "max_dd_pct": -9.02,
     "sharpe": 1.58,
     "status": "REFERENCE_ONLY",
-    "curve_available": false,
-    "historical_reference": "portfolio_risk_v1_report.html: historical aggregate metrics"
+    "curve_available": true,
+    "historical_reference": "portfolio_risk_v1_report.html: historical aggregate metrics",
+    "curve_granularity": "原报告1091点（缺日不补）"
   },
   {
     "id": "STRICT-NEXT-OPEN",
@@ -58,7 +60,8 @@
     "max_dd_pct": -9.647211296880032,
     "sharpe": 1.8148678880562756,
     "status": "LEGACY_CASH_OVERLAY",
-    "curve_available": true
+    "curve_available": true,
+    "curve_granularity": "月度证据"
   },
   {
     "id": "NEXT-OPEN-3M",
@@ -78,7 +81,8 @@
     "max_dd_pct": -24.13278925078471,
     "sharpe": 0.8776897298208317,
     "status": "REJECTED_AS_PRIMARY",
-    "curve_available": true
+    "curve_available": true,
+    "curve_granularity": "月度证据"
   },
   {
     "id": "CAPITAL-LAYER-V1",
