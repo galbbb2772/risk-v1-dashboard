@@ -1,0 +1,20 @@
+{
+  "schema": "RISK_V1_MASSIVE_DASHBOARD_V1",
+  "classification": "MASSIVE_PROVIDER_PROSPECTIVE_PAPER_V1",
+  "state": "PREFLIGHT_PASSED_AWAITING_FIRST_SCAN",
+  "first_eligible_session": "2026-12-08",
+  "preflight": {
+    "run_id": 47957383648,
+    "sessions": 39,
+    "max_nav_error": 2.220446049250313e-16
+  },
+  "source_repository": "galbbb2772/box-strategy-lab",
+  "source_path": "research/risk_v1_massive_prospective/sessions",
+  "last_market_date": null,
+  "session_count": 0,
+  "daily": [],
+  "positions": [],
+  "closed_trades": [],
+  "last_source_sha256": null,
+  "sync_note": "Only actual append-only paper session records may populate this dataset. No historical catch-up or broker-fill claims."
+}
