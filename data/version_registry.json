@@ -23,11 +23,12 @@
     "id": "RISK-V1-11-14",
     "label": "Risk V1 11/14 Conservative",
     "class": "conservative threshold variant",
-    "cagr_pct": null,
+    "cagr_pct": 10.59,
     "max_dd_pct": -9.02,
     "sharpe": 1.58,
     "status": "REFERENCE_ONLY",
-    "curve_available": false
+    "curve_available": false,
+    "historical_reference": "portfolio_risk_v1_report.html: historical aggregate metrics"
   },
   {
     "id": "STRICT-NEXT-OPEN",
