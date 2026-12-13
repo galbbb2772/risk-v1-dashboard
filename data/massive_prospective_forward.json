@@ -1,7 +1,7 @@
 {
   "schema": "RISK_V1_MASSIVE_DASHBOARD_V1",
   "classification": "MASSIVE_PROVIDER_PROSPECTIVE_PAPER_V1",
-  "state": "PREFLIGHT_PASSED_AWAITING_FIRST_SCAN",
+  "state": "PROSPECTIVE_PAPER_RUNNING",
   "first_eligible_session": "2026-12-08",
   "preflight": {
     "run_id": 47957383648,
@@ -10,11 +10,57 @@
   },
   "source_repository": "galbbb2772/box-strategy-lab",
   "source_path": "research/risk_v1_massive_prospective/sessions",
-  "last_market_date": null,
-  "session_count": 0,
-  "daily": [],
-  "positions": [],
+  "last_market_date": "2026-12-11",
+  "session_count": 1,
+  "daily": [
+    {
+      "date": "2026-12-11",
+      "variant": "RISK-NEXT-OPEN",
+      "nav": 1,
+      "drawdown": 0,
+      "exposure": 0,
+      "active_slots": 0,
+      "planned_slots": 1,
+      "closed_trades": 0
+    },
+    {
+      "date": "2026-12-11",
+      "variant": "RISK-T6",
+      "nav": 1,
+      "drawdown": 0,
+      "exposure": 0,
+      "active_slots": 0,
+      "planned_slots": 1,
+      "closed_trades": 0
+    }
+  ],
+  "positions": [
+    {
+      "variant": "RISK-NEXT-OPEN",
+      "symbol": "WSFS",
+      "slot": 1,
+      "status": "PLANNED",
+      "signal_date": "2026-12-11",
+      "entry_date": "2026-12-14",
+      "exit_date": "2026-12-18"
+    },
+    {
+      "variant": "RISK-T6",
+      "symbol": "WSFS",
+      "slot": 1,
+      "status": "PLANNED",
+      "signal_date": "2026-12-11",
+      "entry_date": "2026-12-14",
+      "exit_date": "2026-12-21"
+    }
+  ],
   "closed_trades": [],
-  "last_source_sha256": null,
-  "sync_note": "Only actual append-only paper session records may populate this dataset. No historical catch-up or broker-fill claims."
+  "last_source_sha256": "22adfc8e34947ef05685962fc56bbc36670b6e4e187642b6e1d325d5190e1437",
+  "sync_note": "Only actual append-only Massive paper sessions; no historical backfill or broker fills. Missing before first scan (not backfilled): 2026-12-08, 2026-12-09, 2026-12-10.",
+  "first_observed_session": "2026-12-11",
+  "missing_initial_sessions": [
+    "2026-12-08",
+    "2026-12-09",
+    "2026-12-10"
+  ]
 }
