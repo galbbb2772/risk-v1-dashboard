@@ -4,15 +4,17 @@ on:
   push:
     branches: [main]
   workflow_dispatch:
+  schedule:
+    - cron: '0 11,14,21 * * 2-6'
 
 permissions:
-  contents: read
+  contents: write
   pages: write
   id-token: write
 
 concurrency:
   group: pages
-  cancel-in-progress: true
+  cancel-in-progress: false
 
 jobs:
   deploy:
@@ -22,6 +24,53 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: Pull validated Risk V1 paper Forward mirror using dashboard repository permissions
+        shell: bash
+        run: |
+          set -euo pipefail
+          target=data/massive_prospective_forward.json
+          curl --fail --silent --show-error --location --retry 3 --max-time 30 "https://raw.githubusercontent.com/galbbb2772/box-dashboard/main/data/risk_v1_massive_forward_mirror.json" -o "$RUNNER_TEMP/risk_mirror.json"
+          python - "$target" "$RUNNER_TEMP/risk_mirror.json" <<'PY'
+          import json, math, re, sys
+          from pathlib import Path
+          dest, mirror = map(Path, sys.argv[1:])
+          old, new = [json.loads(p.read_text()) for p in (dest, mirror)]
+          assert new["schema"] == old["schema"] == "RISK_V1_MASSIVE_DASHBOARD_V1"
+          assert new["classification"] == old["classification"] == "MASSIVE_PROVIDER_PROSPECTIVE_PAPER_V1"
+          assert new["first_eligible_session"] == old["first_eligible_session"] == "2026-12-08"
+          rows = new["daily"]
+          dates = sorted(set(r["date"] for r in rows))
+          assert len(rows) == 2 * len(dates) == 2 * new["session_count"]
+          assert dates and new["last_market_date"] == dates[-1] and dates[0] >= new["first_eligible_session"]
+          assert re.fullmatch(r"[0-9a-f]{64}", new["last_source_sha256"])
+          for day in dates:
+              assert {r["variant"] for r in rows if r["date"] == day} == {"RISK-NEXT-OPEN", "RISK-T6"}
+          assert all(math.isfinite(r["nav"]) and r["nav"] > 0 for r in rows)
+          assert rows == sorted(rows, key=lambda r: (r["date"], r["variant"]))
+          if len(rows) < len(old["daily"]):
+              assert old["daily"][:len(rows)] == rows, "Divergent stale mirror"
+              print("Mirror behind current dashboard; keeping newer evidence")
+              sys.exit(0)
+          assert rows[:len(old["daily"])] == old["daily"], "Published evidence changed"
+          if old["last_market_date"] == new["last_market_date"]:
+              assert old["last_source_sha256"] == new["last_source_sha256"], "Source hash changed"
+          assert new["last_market_date"] >= (old["last_market_date"] or new["first_eligible_session"])
+          if old != new:
+              dest.write_text(json.dumps(new, indent=2, ensure_ascii=False, allow_nan=False)+"\n")
+          print("Mirror validated:", new["last_market_date"], new["session_count"])
+          PY
+          git add "$target"
+          if ! git diff --cached --quiet; then
+            git config user.name "risk-dashboard-bot"
+            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+            git commit -m "Pull verified Risk V1 Massive Forward observations"
+            git pull --rebase origin main
+            git push origin HEAD:main
+          fi
+          git fetch origin main
+          git show "origin/main:$target" | cmp - "$target"
       - uses: actions/setup-node@v4
         with:
           node-version: "22"
