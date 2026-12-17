@@ -168,6 +168,10 @@
       <div class="card"><h2>Risk V1 正式 Forward 交易</h2><div id="forwardTradeTable" class="tablewrap"></div></div>
     </div>
     <div id="forwardNote" class="note section"></div>
+    <div class="card section"><h2>Massive Forward · 独立恢复阶段</h2>
+      <p class="tiny">每次断档后重新建立独立纸面账户；旧记录保留，缺失日不补录，NAV 不跨阶段拼接。</p>
+      <div id="recoverySegments" class="tablewrap">恢复阶段尚未核实。</div>
+    </div>
 
     <div class="card section">
       <div class="sectionHead">
@@ -200,5 +204,16 @@
   </section>
 </div>
 <script src="assets/app.js?v=20261208-massive-prospective"></script>
+<script>
+(async()=>{const box=document.getElementById("recoverySegments");if(!box)return;
+try{const res=await fetch("data/massive_prospective_forward.json",{cache:"no-store"});if(!res.ok)throw Error("data unavailable");const d=await res.json();box.replaceChildren();const seg=d.recovery_segments||[];
+if(!seg.length){box.textContent="尚无成功的独立恢复扫描。";return;}
+for(const s of seg){const h=document.createElement("h3");h.textContent="独立阶段 "+s.segment_id+" · 截至 "+s.last_market_date;box.append(h);
+const n=document.createElement("p");n.textContent="缺失日："+(s.manifest.missing_sessions.join("、")||"无")+"；独立账户，旧账户未合成成交。";box.append(n);
+const t=document.createElement("table");const hr=t.createTHead().insertRow();for(const v of ["日期","版本","NAV","回撤","敞口","持仓","计划","平仓"]){const c=document.createElement("th");c.textContent=v;hr.append(c);}
+const body=t.createTBody();for(const r of s.daily.slice(-60)){const row=body.insertRow();for(const v of [r.date,r.variant,r.nav.toFixed(6),(r.drawdown*100).toFixed(2)+"%",(r.exposure*100).toFixed(2)+"%",r.active_slots,r.planned_slots,r.closed_trades])row.insertCell().textContent=v;}
+box.append(t);}}
+catch(e){box.textContent="恢复数据读取失败；请核实源记录。";}})();
+</script>
 </body>
 </html>
