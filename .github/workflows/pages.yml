@@ -57,6 +57,36 @@ jobs:
           if old["last_market_date"] == new["last_market_date"]:
               assert old["last_source_sha256"] == new["last_source_sha256"], "Source hash changed"
           assert new["last_market_date"] >= (old["last_market_date"] or new["first_eligible_session"])
+          oldseg, newseg = old.get("recovery_segments", []), new.get("recovery_segments", [])
+          assert len(newseg) >= len(oldseg), "Recovery segment removed"
+          for i, seg in enumerate(newseg):
+              assert seg["classification"] == "MASSIVE_PROVIDER_PROSPECTIVE_PAPER_V1"
+              assert seg["state"] == "FORWARD_PAPER_RUNNING"
+              manifest = seg["manifest"]
+              assert seg["segment_id"] == manifest["segment_id"] == seg["first_eligible_session"]
+              assert manifest["account_policy"] == "NEW_PAPER_ACCOUNT_NO_CARRY_OR_SYNTHETIC_FILLS"
+              assert manifest["previous_market_date"] < seg["segment_id"]
+              assert re.fullmatch(r"[0-9a-f]{64}", manifest["previous_source_sha256"])
+              if i == 0:
+                  assert manifest["previous_market_date"] == new["last_market_date"]
+                  assert manifest["previous_source_sha256"] == new["last_source_sha256"]
+              else:
+                  assert manifest["previous_market_date"] == newseg[i-1]["last_market_date"]
+                  assert manifest["previous_source_sha256"] == newseg[i-1]["last_source_sha256"]
+              dr = seg["daily"]
+              dd = sorted(set(r["date"] for r in dr))
+              assert dd and dd[0] == seg["segment_id"] and dd[-1] == seg["last_market_date"]
+              assert len(dr) == 2 * len(dd) == 2 * seg["session_count"]
+              assert dr == sorted(dr,key=lambda r:(r["date"],r["variant"]))
+              assert all({r["variant"] for r in dr if r["date"]==dt}=={"RISK-NEXT-OPEN","RISK-T6"} for dt in dd)
+              assert all(math.isfinite(r["nav"]) and r["nav"]>0 for r in dr)
+              assert re.fullmatch(r"[0-9a-f]{64}",seg["last_source_sha256"])
+              if i<len(oldseg):
+                  prev=oldseg[i]
+                  assert prev["segment_id"]==seg["segment_id"] and prev["manifest"]==manifest
+                  assert dr[:len(prev["daily"])]==prev["daily"], "Recovery historical rows changed"
+                  if prev["last_market_date"]==seg["last_market_date"]:
+                      assert prev["last_source_sha256"]==seg["last_source_sha256"]
           if old != new:
               dest.write_text(json.dumps(new, indent=2, ensure_ascii=False, allow_nan=False)+"\n")
           print("Mirror validated:", new["last_market_date"], new["session_count"])
