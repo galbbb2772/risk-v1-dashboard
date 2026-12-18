@@ -88,71 +88,97 @@
           "active_slots": 0,
           "planned_slots": 3,
           "closed_trades": 0
+        },
+        {
+          "date": "2026-12-17",
+          "variant": "RISK-NEXT-OPEN",
+          "nav": 1.0163033316146888,
+          "drawdown": 0.0,
+          "exposure": 1.0,
+          "active_slots": 3,
+          "planned_slots": 0,
+          "closed_trades": 0
+        },
+        {
+          "date": "2026-12-17",
+          "variant": "RISK-T6",
+          "nav": 1.0163033316146888,
+          "drawdown": 0.0,
+          "exposure": 1.0,
+          "active_slots": 3,
+          "planned_slots": 0,
+          "closed_trades": 0
         }
       ],
       "state": "FORWARD_PAPER_RUNNING",
       "first_observed_session": "2026-12-16",
       "missing_initial_sessions": [],
-      "last_market_date": "2026-12-16",
-      "session_count": 1,
+      "last_market_date": "2026-12-17",
+      "session_count": 2,
       "positions": [
         {
           "variant": "RISK-NEXT-OPEN",
           "symbol": "BAC",
           "slot": 1,
-          "status": "PLANNED",
+          "status": "OPEN",
           "signal_date": "2026-12-16",
           "entry_date": "2026-12-17",
-          "exit_date": "2026-12-23"
+          "exit_date": "2026-12-23",
+          "entry_price": 45.3
         },
         {
           "variant": "RISK-NEXT-OPEN",
           "symbol": "AEE",
           "slot": 2,
-          "status": "PLANNED",
+          "status": "OPEN",
           "signal_date": "2026-12-16",
           "entry_date": "2026-12-17",
-          "exit_date": "2026-12-23"
+          "exit_date": "2026-12-23",
+          "entry_price": 104.56
         },
         {
           "variant": "RISK-NEXT-OPEN",
           "symbol": "FE",
           "slot": 3,
-          "status": "PLANNED",
+          "status": "OPEN",
           "signal_date": "2026-12-16",
           "entry_date": "2026-12-17",
-          "exit_date": "2026-12-23"
+          "exit_date": "2026-12-23",
+          "entry_price": 44.05
         },
         {
           "variant": "RISK-T6",
           "symbol": "BAC",
           "slot": 1,
-          "status": "PLANNED",
+          "status": "OPEN",
           "signal_date": "2026-12-16",
           "entry_date": "2026-12-17",
-          "exit_date": "2026-12-24"
+          "exit_date": "2026-12-24",
+          "entry_price": 45.3
         },
         {
           "variant": "RISK-T6",
           "symbol": "AEE",
           "slot": 2,
-          "status": "PLANNED",
+          "status": "OPEN",
           "signal_date": "2026-12-16",
           "entry_date": "2026-12-17",
-          "exit_date": "2026-12-24"
+          "exit_date": "2026-12-24",
+          "entry_price": 104.56
         },
         {
           "variant": "RISK-T6",
           "symbol": "FE",
           "slot": 3,
-          "status": "PLANNED",
+          "status": "OPEN",
           "signal_date": "2026-12-16",
           "entry_date": "2026-12-17",
-          "exit_date": "2026-12-24"
+          "exit_date": "2026-12-24",
+          "entry_price": 44.05
         }
       ],
       "closed_trades": [],
-      "last_source_sha256": "de7ea0f5b7655c434b66e4660a1547b3d350eaa139abd02f1d2d568765dfca79",
+      "last_source_sha256": "35df147733f43c966a9e8ea5e1d79e7e3d2b76d693c923006dc31df0e7867e8c",
       "sync_note": "Only actual append-only Massive paper sessions; no historical backfill or broker fills.",
       "segment_id": "2026-12-16",
       "manifest": {
@@ -170,5 +196,5 @@
     }
   ],
   "recovery_status": "SEPARATE_PAPER_ACCOUNTS_NO_LINKED_RETURNS",
-  "recovery_latest_market_date": "2026-12-16"
+  "recovery_latest_market_date": "2026-12-17"
 }
