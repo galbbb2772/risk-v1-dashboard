@@ -108,13 +108,33 @@
           "active_slots": 3,
           "planned_slots": 0,
           "closed_trades": 0
+        },
+        {
+          "date": "2026-12-18",
+          "variant": "RISK-NEXT-OPEN",
+          "nav": 1.020924831523728,
+          "drawdown": 0.0,
+          "exposure": 1.0,
+          "active_slots": 3,
+          "planned_slots": 0,
+          "closed_trades": 0
+        },
+        {
+          "date": "2026-12-18",
+          "variant": "RISK-T6",
+          "nav": 1.020924831523728,
+          "drawdown": 0.0,
+          "exposure": 1.0,
+          "active_slots": 3,
+          "planned_slots": 0,
+          "closed_trades": 0
         }
       ],
       "state": "FORWARD_PAPER_RUNNING",
       "first_observed_session": "2026-12-16",
       "missing_initial_sessions": [],
-      "last_market_date": "2026-12-17",
-      "session_count": 2,
+      "last_market_date": "2026-12-18",
+      "session_count": 3,
       "positions": [
         {
           "variant": "RISK-NEXT-OPEN",
@@ -178,7 +198,7 @@
         }
       ],
       "closed_trades": [],
-      "last_source_sha256": "35df147733f43c966a9e8ea5e1d79e7e3d2b76d693c923006dc31df0e7867e8c",
+      "last_source_sha256": "b7dcd33f5e5d4072828fb2b6b8c5d962eae70f0bae643e4cf5fd3c6adbf3e1e2",
       "sync_note": "Only actual append-only Massive paper sessions; no historical backfill or broker fills.",
       "segment_id": "2026-12-16",
       "manifest": {
@@ -196,5 +216,5 @@
     }
   ],
   "recovery_status": "SEPARATE_PAPER_ACCOUNTS_NO_LINKED_RETURNS",
-  "recovery_latest_market_date": "2026-12-17"
+  "recovery_latest_market_date": "2026-12-18"
 }
