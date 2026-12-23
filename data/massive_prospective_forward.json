@@ -213,8 +213,93 @@
         ],
         "account_policy": "NEW_PAPER_ACCOUNT_NO_CARRY_OR_SYNTHETIC_FILLS"
       }
+    },
+    {
+      "schema": "RISK_V1_MASSIVE_DASHBOARD_V1",
+      "classification": "MASSIVE_PROVIDER_PROSPECTIVE_PAPER_V1",
+      "first_eligible_session": "2026-12-22",
+      "daily": [
+        {
+          "date": "2026-12-22",
+          "variant": "RISK-NEXT-OPEN",
+          "nav": 1.0,
+          "drawdown": 0.0,
+          "exposure": 0.0,
+          "active_slots": 0,
+          "planned_slots": 2,
+          "closed_trades": 0
+        },
+        {
+          "date": "2026-12-22",
+          "variant": "RISK-T6",
+          "nav": 1.0,
+          "drawdown": 0.0,
+          "exposure": 0.0,
+          "active_slots": 0,
+          "planned_slots": 2,
+          "closed_trades": 0
+        }
+      ],
+      "state": "FORWARD_PAPER_RUNNING",
+      "first_observed_session": "2026-12-22",
+      "missing_initial_sessions": [],
+      "last_market_date": "2026-12-22",
+      "session_count": 1,
+      "positions": [
+        {
+          "variant": "RISK-NEXT-OPEN",
+          "symbol": "GL",
+          "slot": 1,
+          "status": "PLANNED",
+          "signal_date": "2026-12-22",
+          "entry_date": "2026-12-23",
+          "exit_date": "2026-12-30"
+        },
+        {
+          "variant": "RISK-NEXT-OPEN",
+          "symbol": "DLB",
+          "slot": 2,
+          "status": "PLANNED",
+          "signal_date": "2026-12-22",
+          "entry_date": "2026-12-23",
+          "exit_date": "2026-12-30"
+        },
+        {
+          "variant": "RISK-T6",
+          "symbol": "GL",
+          "slot": 1,
+          "status": "PLANNED",
+          "signal_date": "2026-12-22",
+          "entry_date": "2026-12-23",
+          "exit_date": "2026-12-31"
+        },
+        {
+          "variant": "RISK-T6",
+          "symbol": "DLB",
+          "slot": 2,
+          "status": "PLANNED",
+          "signal_date": "2026-12-22",
+          "entry_date": "2026-12-23",
+          "exit_date": "2026-12-31"
+        }
+      ],
+      "closed_trades": [],
+      "last_source_sha256": "5de876ae0998f637c9b8f504a6220e1121d51e3a998b8d09bfe7e06274533d12",
+      "sync_note": "Only actual append-only Massive paper sessions; no historical backfill or broker fills.",
+      "segment_id": "2026-12-22",
+      "manifest": {
+        "schema": "RISK_V1_FORWARD_RECOVERY_SEGMENT_V1",
+        "segment_id": "2026-12-22",
+        "first_session": "2026-12-22",
+        "previous_market_date": "2026-12-18",
+        "previous_source_sha256": "b7dcd33f5e5d4072828fb2b6b8c5d962eae70f0bae643e4cf5fd3c6adbf3e1e2",
+        "missing_sessions": [
+          "2026-12-21"
+        ],
+        "account_policy": "NEW_PAPER_ACCOUNT_NO_CARRY_OR_SYNTHETIC_FILLS"
+      }
     }
   ],
   "recovery_status": "SEPARATE_PAPER_ACCOUNTS_NO_LINKED_RETURNS",
-  "recovery_latest_market_date": "2026-12-18"
+  "recovery_latest_market_date": "2026-12-22"
 }
