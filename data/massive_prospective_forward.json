@@ -238,53 +238,77 @@
           "active_slots": 0,
           "planned_slots": 2,
           "closed_trades": 0
+        },
+        {
+          "date": "2026-12-23",
+          "variant": "RISK-NEXT-OPEN",
+          "nav": 0.9940921305449099,
+          "drawdown": -0.005907869455090142,
+          "exposure": 0.6646856733986846,
+          "active_slots": 2,
+          "planned_slots": 0,
+          "closed_trades": 0
+        },
+        {
+          "date": "2026-12-23",
+          "variant": "RISK-T6",
+          "nav": 0.9940921305449099,
+          "drawdown": -0.005907869455090142,
+          "exposure": 0.6646856733986846,
+          "active_slots": 2,
+          "planned_slots": 0,
+          "closed_trades": 0
         }
       ],
       "state": "FORWARD_PAPER_RUNNING",
       "first_observed_session": "2026-12-22",
       "missing_initial_sessions": [],
-      "last_market_date": "2026-12-22",
-      "session_count": 1,
+      "last_market_date": "2026-12-23",
+      "session_count": 2,
       "positions": [
         {
           "variant": "RISK-NEXT-OPEN",
           "symbol": "GL",
           "slot": 1,
-          "status": "PLANNED",
+          "status": "OPEN",
           "signal_date": "2026-12-22",
           "entry_date": "2026-12-23",
-          "exit_date": "2026-12-30"
+          "exit_date": "2026-12-30",
+          "entry_price": 141.93
         },
         {
           "variant": "RISK-NEXT-OPEN",
           "symbol": "DLB",
           "slot": 2,
-          "status": "PLANNED",
+          "status": "OPEN",
           "signal_date": "2026-12-22",
           "entry_date": "2026-12-23",
-          "exit_date": "2026-12-30"
+          "exit_date": "2026-12-30",
+          "entry_price": 51.98
         },
         {
           "variant": "RISK-T6",
           "symbol": "GL",
           "slot": 1,
-          "status": "PLANNED",
+          "status": "OPEN",
           "signal_date": "2026-12-22",
           "entry_date": "2026-12-23",
-          "exit_date": "2026-12-31"
+          "exit_date": "2026-12-31",
+          "entry_price": 141.93
         },
         {
           "variant": "RISK-T6",
           "symbol": "DLB",
           "slot": 2,
-          "status": "PLANNED",
+          "status": "OPEN",
           "signal_date": "2026-12-22",
           "entry_date": "2026-12-23",
-          "exit_date": "2026-12-31"
+          "exit_date": "2026-12-31",
+          "entry_price": 51.98
         }
       ],
       "closed_trades": [],
-      "last_source_sha256": "5de876ae0998f637c9b8f504a6220e1121d51e3a998b8d09bfe7e06274533d12",
+      "last_source_sha256": "26c99a8991cc3cf009b3f5e8ce32aa33696e0f27005959bf2cbdf665b6faecaa",
       "sync_note": "Only actual append-only Massive paper sessions; no historical backfill or broker fills.",
       "segment_id": "2026-12-22",
       "manifest": {
@@ -301,5 +325,5 @@
     }
   ],
   "recovery_status": "SEPARATE_PAPER_ACCOUNTS_NO_LINKED_RETURNS",
-  "recovery_latest_market_date": "2026-12-22"
+  "recovery_latest_market_date": "2026-12-23"
 }
